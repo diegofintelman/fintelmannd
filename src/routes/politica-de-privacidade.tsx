@@ -14,15 +14,17 @@ const BLOCOS: { t: string; p: string[]; lista?: string[] }[] = [
   {
     t: "O que este site coleta",
     p: [
-      "O site não tem cadastro nem área de login. O formulário de diagnóstico não grava nada no servidor: ele só monta uma mensagem e abre o WhatsApp no seu aparelho. A conversa só começa se você decidir enviar.",
+      "O site não tem área de login. O formulário de diagnóstico, na página de contato, não grava nada no servidor: ele só monta uma mensagem e abre o WhatsApp no seu aparelho. A conversa só começa se você decidir enviar.",
+      "O formulário do relatório do Raio-X é o único que grava dados, como explicado abaixo.",
       "O que você mandar pelo WhatsApp ou por e-mail é usado para responder, preparar o diagnóstico e, se você contratar, executar o serviço.",
-      "Para mostrar os valores certos, o site usa o país de onde vem o acesso, informado pela rede da Cloudflare. Esse dado não é gravado nem associado a você.",
     ],
   },
   {
     t: "Raio-X de site",
     p: [
-      "Quando você usa o Raio-X, o endereço informado é enviado ao nosso servidor, que visita a página pública daquele site e devolve o resultado. Não gravamos o endereço nem o resultado em banco de dados. Para evitar análises repetidas, a resposta fica em cache por 15 minutos.",
+      "Quando você usa o Raio-X, o endereço informado é enviado ao nosso servidor, que visita a página pública daquele site e devolve a nota. Só a análise não grava nada sobre você. Para evitar análises repetidas, a resposta fica em cache por 15 minutos.",
+      "Se você pedir o relatório completo, gravamos em banco de dados na Cloudflare: nome, e-mail, WhatsApp, empresa (se informada), o site analisado, a nota e os pontos encontrados, de onde veio a visita (parâmetros de campanha como utm, gclid e fbclid, a página de entrada e o site de origem), o país de acesso informado pela Cloudflare, o tipo de navegador e a sua escolha de cookies. Não gravamos o seu IP.",
+      "Usamos esses dados para falar com você sobre o resultado e o diagnóstico, e para medir quais anúncios e canais trazem contatos. Com o seu aceite no aviso de cookies, e-mail, telefone e nome podem ser enviados ao Google e à Meta de forma criptografada (hash), só para ligar o contato ao anúncio que o trouxe.",
     ],
   },
   {
@@ -33,13 +35,15 @@ const BLOCOS: { t: string; p: string[]; lista?: string[] }[] = [
     ],
     lista: [
       "fn_consentimento (armazenamento local do navegador): guarda a sua escolha no aviso de cookies.",
+      "fn_origem (armazenamento da sessão): guarda de onde veio a visita até você fechar a aba. Só sai do navegador se você enviar o formulário do Raio-X.",
+      "fn_raio_liberado (armazenamento da sessão): lembra que o relatório do Raio-X já foi liberado, para não pedir os dados de novo.",
       "Cookies do Google Analytics, do Google Ads e da Meta: só depois do seu aceite.",
     ],
   },
   {
     t: "Agentes de IA",
     p: [
-      "O site oferece versões em Markdown das páginas, o arquivo /llms.txt e um servidor MCP de leitura em /mcp, para que assistentes de IA consultem serviços, preços e contato. Esses recursos só leem informação pública e não recebem dados pessoais.",
+      "O site oferece versões em Markdown das páginas, o arquivo /llms.txt e um servidor MCP de leitura em /mcp, para que assistentes de IA consultem serviços, contato e o Raio-X. Esses recursos só leem informação pública e não recebem dados pessoais.",
     ],
   },
   {
@@ -58,6 +62,7 @@ const BLOCOS: { t: string; p: string[]; lista?: string[] }[] = [
     t: "Por quanto tempo guardamos",
     p: [
       "Conversas e documentos de clientes ficam guardados enquanto durar o contrato e pelo prazo exigido pela legislação fiscal. Conversas de quem não contratou podem ser apagadas a pedido.",
+      "Os dados do formulário do Raio-X ficam guardados por até 12 meses, ou até você pedir a exclusão pelo e-mail acima.",
     ],
   },
 ];
@@ -67,7 +72,7 @@ export const Route = createFileRoute("/politica-de-privacidade")({
     paginaHead(
       "/politica-de-privacidade",
       "Política de privacidade e cookies | Fintelman Negócios Digitais",
-      "Como o site da Fintelman trata dados pessoais e cookies: formulário sem gravação, consentimento antes de qualquer medição de marketing e direitos pela LGPD e pelo GDPR.",
+      "Como o site da Fintelman trata dados pessoais e cookies: o que o formulário do Raio-X grava, consentimento antes de qualquer medição de marketing e direitos pela LGPD e pelo GDPR.",
       { trilha: [["Privacidade", "/politica-de-privacidade"]] },
     ),
   component: Politica,

@@ -86,8 +86,8 @@ function Internacional() {
             <Link to="/contato" className="botao" data-evento="cta_diagnostico_click">
               Agendar conversa pelo Meet
             </Link>
-            <Link to="/precos" className="botao botao--contorno">
-              Ver preços
+            <Link to="/servicos" className="botao botao--contorno">
+              Conhecer os serviços
             </Link>
           </div>
         </div>
@@ -154,6 +154,17 @@ function Internacional() {
           <div>
             <p className="sobretitulo revelar">No portfólio</p>
             <h2 className="titulo-2 revelar">Um exemplo da Flórida</h2>
+            <figure className="imagem-editorial imagem-historia revelar">
+              <img
+                src="/previews/kellybelem-com.webp"
+                alt="Página inicial do site da corretora Kelly Belém, na Flórida"
+                width={960}
+                height={540}
+                loading="lazy"
+                style={{ aspectRatio: "16 / 10", objectPosition: "top" }}
+              />
+              <figcaption>Site da corretora Kelly Belém, na Flórida.</figcaption>
+            </figure>
           </div>
           <div className="texto-grande">
             <p className="revelar">
@@ -164,7 +175,7 @@ function Internacional() {
               <a className="botao botao--contorno" href="https://kellybelem.com" target="_blank" rel="noopener">
                 Ver o site
               </a>
-              <Link to="/portfolio" className="botao botao--contorno">
+              <Link to="/portfolio-de-sites" className="botao botao--contorno">
                 Ver o portfólio completo
               </Link>
             </div>

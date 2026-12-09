@@ -1,11 +1,18 @@
 // Eventos para o dataLayer (GTM). Modelo de eventos do RELATORIO-TECNICO, seção 6:
-// conversões: diagnostico_submit, form_submit, newsletter_subscribe
+// conversões: diagnostico_submit, form_submit, newsletter_subscribe, raio_x_lead
 // microconversões (NUNCA marcar como conversão): cta_diagnostico_click, cta_whatsapp_click,
 // cta_contact_click, form_start, external_link_click, case_view, service_view,
-// raio_x_analise, moeda_alterada, pagina_traduzida.
+// pagina_traduzida, raio_x_analise.
 // Todo evento leva "origem": a página e, quando existe, o bloco de onde veio o clique.
+//
+// raio_x_lead leva também:
+// - event_id: o mesmo id gravado no lead (D1). Use como transaction_id no Google Ads e como
+//   event_id na Meta (pixel e Conversions API pelo Stape), para deduplicar navegador e servidor.
+// - user_data: e-mail, telefone (+55...) e nome no formato do Google (enhanced conversions).
+//   No GTM: variável "Dados fornecidos pelo usuário" apontando para user_data; na Meta, em/ph/fn/ln.
+//   As tags respeitam o Consent Mode (ad_user_data): sem consentimento, o Google não usa esses dados.
 
-type Dados = Record<string, string | number | boolean | undefined>;
+type Dados = Record<string, unknown>;
 
 export function rastrear(evento: string, dados: Dados = {}): void {
   if (typeof window === "undefined") return;
@@ -74,3 +81,55 @@ export function observarTraducao(): () => void {
   obs.observe(html, { attributes: true, attributeFilter: ["class", "lang"] });
   return () => obs.disconnect();
 }
+
+// ---------- Origem da visita (vai junto com o lead) ----------
+
+const CHAVE_ORIGEM = "fn_origem";
+const CAMPOS_ORIGEM = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "gbraid", "wbraid", "fbclid"];
+
+/**
+ * Guarda na sessão de onde a pessoa veio (UTMs, gclid, fbclid, página de entrada e site de origem).
+ * Fica no sessionStorage, some ao fechar a aba e só sai do navegador se a pessoa enviar um formulário.
+ */
+export function guardarOrigemDaVisita(): void {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const nova: Record<string, string> = {};
+    for (const k of CAMPOS_ORIGEM) {
+      const v = params.get(k);
+      if (v) nova[k] = v.slice(0, 300);
+    }
+    const veioDeCampanha = Object.keys(nova).length > 0;
+    if (sessionStorage.getItem(CHAVE_ORIGEM) && !veioDeCampanha) return;
+    nova["entrada"] = window.location.pathname;
+    if (document.referrer && !document.referrer.startsWith(window.location.origin)) {
+      nova["referencia"] = document.referrer.slice(0, 300);
+    }
+    sessionStorage.setItem(CHAVE_ORIGEM, JSON.stringify(nova));
+  } catch {
+    /* navegação privada */
+  }
+}
+
+export function origemDaVisita(): Record<string, string> {
+  try {
+    return JSON.parse(sessionStorage.getItem(CHAVE_ORIGEM) ?? "{}") as Record<string, string>;
+  } catch {
+    return {};
+  }
+}
+
+/** user_data no formato do Google (enhanced conversions). O GTM faz o hash antes de enviar. */
+export function dadosDoUsuario(p: { email: string; telefone: string; nome: string }) {
+  const [primeiro = "", ...resto] = p.nome.trim().toLowerCase().split(/\s+/);
+  return {
+    email: p.email.trim().toLowerCase(),
+    phone_number: p.telefone,
+    address: {
+      first_name: primeiro,
+      ...(resto.length > 0 ? { last_name: resto.join(" ") } : {}),
+      ...(p.telefone.startsWith("+55") ? { country: "BR" } : {}),
+    },
+  };
+}
+

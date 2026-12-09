@@ -1,4 +1,5 @@
-// Textos de páginas institucionais (home, internacional, sobre). Copy nova, dez/2026.
+// Textos das páginas institucionais (home, quem somos, problema que resolvemos). Copy nova, dez/2026.
+// Regra do Diego (2026-12-09): nenhum valor ou preço aparece no site.
 import type { Pergunta } from "./servicos";
 
 export const PROBLEMAS = [
@@ -78,7 +79,7 @@ export const PERGUNTAS_HOME: readonly Pergunta[] = [
   },
   {
     p: "Quanto custa?",
-    r: "Os valores de partida estão na página de preços. A proposta final sai depois do diagnóstico, com o escopo do que a sua empresa precisa.",
+    r: "Depende do que a sua empresa precisa. A proposta sai depois do diagnóstico gratuito, com o escopo certo para o seu momento e nada além disso.",
   },
   {
     p: "Preciso contratar tudo junto?",
@@ -93,6 +94,16 @@ export const PERGUNTAS_HOME: readonly Pergunta[] = [
     r: "Sim. Domínio, hospedagem, contas de anúncio, pixel e Perfil da Empresa ficam em nome da sua empresa. Trabalhamos com acesso de parceiro.",
   },
 ];
+
+/** Página Problema que resolvemos: sinais de que a venda está se perdendo. Nenhum número. */
+export const SINAIS = [
+  "Você investe em anúncio e não sabe quantos clientes vieram dele.",
+  "O site existe, mas quase ninguém chega até ele pelo Google.",
+  "O concorrente aparece no Google Maps e a sua empresa não.",
+  "O contato chega pelo WhatsApp e ninguém sabe de onde ele veio.",
+  "Você pergunta ao ChatGPT pelo seu serviço na sua cidade e a sua empresa não aparece.",
+  "Quando o resultado não vem, cada fornecedor culpa o outro.",
+] as const;
 
 export const PERGUNTAS_INTERNACIONAL: readonly Pergunta[] = [
   {
@@ -110,5 +121,9 @@ export const PERGUNTAS_INTERNACIONAL: readonly Pergunta[] = [
   {
     p: "Como fica a privacidade de dados na Europa?",
     r: "Usamos banner de consentimento e o modo de consentimento do Google, com as tags de marketing disparando só depois da escolha da pessoa. É a mesma base que o GDPR pede.",
+  },
+  {
+    p: "Como é a proposta para quem está fora do Brasil?",
+    r: "Igual à de quem está aqui: primeiro o diagnóstico gratuito, depois a proposta com o escopo, os valores e a forma de pagamento de acordo com o país da empresa.",
   },
 ];

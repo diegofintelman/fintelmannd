@@ -8,34 +8,34 @@ import { ChamadaFinal } from "@/components/ChamadaFinal";
 import { CapaSobre } from "@/components/CapaSobre";
 import { CartaCompromisso } from "@/components/CartaCompromisso";
 
-export const Route = createFileRoute("/sobre")({
+export const Route = createFileRoute("/quem-somos")({
   head: () =>
     paginaHead(
-      "/sobre",
-      "Sobre a Fintelman: Diego e Gabriela Fintelman | Fintelman Negócios Digitais",
-      "A Fintelman Negócios Digitais é a empresa de Diego e Gabriela Fintelman, em Tatuí (SP). Estratégia e execução nas mesmas mãos, para empresas no Brasil, nos EUA e na Europa.",
+      "/quem-somos",
+      "Quem somos: Diego e Gabriela Fintelman | Fintelman Negócios Digitais",
+      "A Fintelman Negócios Digitais é a empresa de Diego e Gabriela Fintelman, em Tatuí (SP). Estratégia e execução nas mesmas mãos, para empresas no Brasil e negócios de brasileiros no exterior.",
       {
-        trilha: [["Sobre", "/sobre"]],
+        trilha: [["Quem somos", "/quem-somos"]],
         extras: [
           {
             "@type": "AboutPage",
-            "@id": "https://www.fintelmannd.com.br/sobre#pagina",
+            "@id": "https://www.fintelmannd.com.br/quem-somos#pagina",
             about: { "@id": "https://www.fintelmannd.com.br/#organizacao" },
           },
           ...pessoasJsonLd(),
         ],
       },
     ),
-  component: Sobre,
+  component: QuemSomos,
 });
 
-function Sobre() {
+function QuemSomos() {
   const ano = EMPRESA.fundacao.slice(0, 4);
   return (
-    <main id="conteudo" data-origem="sobre">
+    <main id="conteudo" data-origem="quem-somos">
       <CapaSobre>
-        <Trilha itens={[["Sobre", "/sobre"]]} />
-        <p className="sobretitulo">Sobre</p>
+        <Trilha itens={[["Quem somos", "/quem-somos"]]} />
+        <p className="sobretitulo">Quem somos</p>
         <h1 className="titulo-1">
           Uma empresa pequena de propósito, <em>com o jogo inteiro na cabeça</em>.
         </h1>
@@ -48,17 +48,25 @@ function Sobre() {
       <section className="secao">
         <div className="container duas-colunas duas-colunas--estreita">
           <div>
-            <p className="sobretitulo revelar">A ideia</p>
+            <p className="sobretitulo revelar">Nossa história</p>
             <h2 className="titulo-2 revelar">Por que “estrutura”</h2>
+            <figure className="imagem-editorial imagem-historia revelar">
+              <img
+                src="/img/diego-novo-mercado-640.webp"
+                srcSet="/img/diego-novo-mercado-640.webp 640w, /img/diego-novo-mercado-1000.webp 1000w"
+                sizes="(min-width: 900px) 420px, 100vw"
+                alt="Diego Fintelman sentado em uma poltrona na sede do O Novo Mercado"
+                width={640}
+                height={800}
+                loading="lazy"
+              />
+              <figcaption>Diego Fintelman no O Novo Mercado.</figcaption>
+            </figure>
           </div>
           <div className="texto-grande">
             <p className="revelar">
-              Muita empresa contrata um fornecedor para o site, outro para os anúncios e outro para as redes. Cada um
-              entrega a sua parte, e ninguém responde pelo caminho inteiro do cliente: do primeiro contato com a marca
-              até a mensagem no WhatsApp.
-            </p>
-            <p className="revelar">
-              A Fintelman existe para cuidar desse caminho. Pensamos o digital como um tabuleiro de xadrez: cada peça
+              A Fintelman existe para cuidar do caminho inteiro do cliente, do primeiro contato com a marca até a
+              mensagem no WhatsApp. Pensamos o digital como um tabuleiro de xadrez: cada peça
               tem uma função, e o resultado vem de como elas jogam juntas. Site, anúncio, Google, IAs e medição são
               peças do mesmo jogo.
             </p>
@@ -114,6 +122,24 @@ function Sobre() {
       </section>
 
       <section className="secao">
+        <div className="container duas-colunas duas-colunas--estreita">
+          <div>
+            <p className="sobretitulo revelar">Onde atendemos</p>
+            <h2 className="titulo-2 revelar">Remoto, do Brasil para onde a empresa estiver</h2>
+          </div>
+          <div className="texto-grande">
+            <p className="revelar">
+              Atendemos empresas de todo o Brasil, negócios de brasileiros nos Estados Unidos e na Europa e empresas
+              de Portugal.
+            </p>
+            <p className="revelar">
+              As reuniões acontecem pelo Google Meet. Para quem não fala português, com tradução simultânea de voz.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="secao secao--grafite">
         <div className="container duas-colunas">
           <div>
             <p className="sobretitulo revelar">Dados da empresa</p>
@@ -137,8 +163,14 @@ function Sobre() {
               </a>
             </li>
             <li>
-              Trabalho publicado: <Link to="/portfolio" className="link-ouro">portfólio</Link> e{" "}
-              <Link to="/cases" className="link-ouro">cases</Link>
+              Trabalho publicado:{" "}
+              <Link to="/portfolio-de-sites" className="link-ouro">
+                portfólio de sites
+              </Link>{" "}
+              e{" "}
+              <Link to="/portfolio-de-trafego" className="link-ouro">
+                portfólio de tráfego
+              </Link>
             </li>
           </ul>
         </div>

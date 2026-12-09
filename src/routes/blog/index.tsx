@@ -1,5 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ARTIGOS } from "@/data/blog";
+import { SITE_URL } from "@/data/empresa";
 import { paginaHead } from "@/lib/seo";
 import { Trilha } from "@/components/Trilha";
 import { ChamadaFinal } from "@/components/ChamadaFinal";
@@ -16,11 +17,11 @@ export const Route = createFileRoute("/blog/")({
         extras: [
           {
             "@type": "Blog",
-            "@id": "https://www.fintelmannd.com.br/blog#blog",
+            "@id": `${SITE_URL}/blog#blog`,
             name: "Blog da Fintelman",
             inLanguage: "pt-BR",
-            publisher: { "@id": "https://www.fintelmannd.com.br/#organizacao" },
-            blogPost: ARTIGOS.map((a) => ({ "@id": `https://www.fintelmannd.com.br/blog/${a.slug}#artigo` })),
+            publisher: { "@id": `${SITE_URL}/#organizacao` },
+            blogPost: ARTIGOS.map((a) => ({ "@id": `${SITE_URL}/blog/${a.slug}#artigo` })),
           },
         ],
       },

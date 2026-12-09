@@ -1,21 +1,15 @@
 // Versões em Markdown das páginas e o llms.txt (português + resumo em inglês).
 // Tudo sai dos arquivos de src/data: mudou lá, muda aqui.
-import { ARTIGOS } from "@/data/blog";
+// Regra do Diego (2026-12-09): nenhum preço aqui também. O valor sai do diagnóstico.
 import { CASES, DEPOIMENTOS } from "@/data/cases";
-import { PERGUNTAS_HOME, PERGUNTAS_INTERNACIONAL, PRINCIPIOS } from "@/data/conteudo";
+import { FRENTES, PERGUNTAS_HOME, PERGUNTAS_INTERNACIONAL, PRINCIPIOS, PROBLEMAS, SINAIS } from "@/data/conteudo";
+import { ARTIGOS } from "@/data/blog";
+// Blog, internacional e Raio-X voltaram em 2026-12-09 (pedido do Diego), sem preço.
 import { ATUALIZADO_EM, EMPRESA, EQUIPE, SITE_URL, whatsappUrl } from "@/data/empresa";
-import {
-  MOEDAS,
-  OFERTAS,
-  UNIDADE_EN,
-  UNIDADE_TEXTO,
-  formatarPreco,
-  formatarPrecoEn,
-  ofertasDoServico,
-  type Moeda,
-} from "@/data/precos";
 import { SERVICOS, type Pergunta } from "@/data/servicos";
 import { sites } from "@/data/portfolio";
+
+const PROPOSTA = "A proposta sai depois de um diagnóstico gratuito, com o escopo de cada empresa.";
 
 const rodape = () =>
   [
@@ -28,55 +22,16 @@ const rodape = () =>
 
 const perguntasMd = (lista: readonly Pergunta[]) => lista.map((q) => `### ${q.p}\n\n${q.r}`).join("\n\n");
 
-function precoTexto(valores: Record<Moeda, number | null>, unidade: keyof typeof UNIDADE_TEXTO): string {
-  return MOEDAS.map((m) => {
-    const v = valores[m];
-    return v == null ? `${m}: sob consulta` : `${formatarPreco(v, m)} ${UNIDADE_TEXTO[unidade]}`;
-  }).join(" · ");
-}
-
-export function markdownPrecos(moeda?: Moeda): string {
-  const linhas = OFERTAS.map((o) => {
-    const valor =
-      moeda != null
-        ? o.valores[moeda] == null
-          ? "sob consulta"
-          : `a partir de ${formatarPreco(o.valores[moeda]!, moeda)} ${UNIDADE_TEXTO[o.unidade]}`
-        : `a partir de ${precoTexto(o.valores, o.unidade)}`;
-    return `- **${o.nome}** (${o.nomeEn}): ${valor}. ${o.resumo}${o.observacao ? ` ${o.observacao}` : ""}`;
-  });
-  return [
-    "# Preços da Fintelman Negócios Digitais",
-    "",
-    "Valores de partida. A proposta final sai do diagnóstico. Reais para empresas no Brasil; dólar e euro para empresas com sede fora do Brasil. A verba de anúncios é paga direto às plataformas.",
-    "",
-    ...linhas,
-    "",
-    `Página: ${SITE_URL}/precos`,
-    rodape(),
-  ].join("\n");
-}
-
 export function markdownServicos(): string {
   return [
     "# Serviços da Fintelman Negócios Digitais",
     "",
     EMPRESA.descricao,
     "",
-    ...SERVICOS.map((s) => {
-      const ofertas = ofertasDoServico(s.slug);
-      return [
-        `## ${s.nome}`,
-        "",
-        s.resumo,
-        "",
-        `In English: ${s.resumoEn}`,
-        "",
-        ...ofertas.map((o) => `- ${o.nome}: a partir de ${precoTexto(o.valores, o.unidade)}`),
-        "",
-        `Detalhes: ${SITE_URL}/servicos/${s.slug}`,
-      ].join("\n");
-    }),
+    ...SERVICOS.map((s) =>
+      [`## ${s.nome}`, "", s.resumo, "", `In English: ${s.resumoEn}`, "", `Detalhes: ${SITE_URL}/servicos/${s.slug}`].join("\n"),
+    ),
+    PROPOSTA,
     rodape(),
   ].join("\n\n");
 }
@@ -104,13 +59,11 @@ function markdownServico(slug: string): string {
     "",
     ...s.paraQuem.map((p) => `- ${p}`),
     "",
-    "## Preços",
-    "",
-    ...ofertasDoServico(s.slug).map((o) => `- ${o.nome}: a partir de ${precoTexto(o.valores, o.unidade)}`),
-    "",
     "## Perguntas frequentes",
     "",
     perguntasMd(s.perguntas),
+    "",
+    PROPOSTA,
     "",
     `In English: ${s.resumoEn}`,
     rodape(),
@@ -132,7 +85,7 @@ export function markdownContato(): string {
 }
 
 export function markdownFaq(): string {
-  return ["# Perguntas frequentes", "", perguntasMd(PERGUNTAS_HOME), "", perguntasMd(PERGUNTAS_INTERNACIONAL), rodape()].join("\n");
+  return ["# Perguntas frequentes", "", perguntasMd(PERGUNTAS_HOME), rodape()].join("\n");
 }
 
 function markdownHome(): string {
@@ -142,6 +95,14 @@ function markdownHome(): string {
     `> ${EMPRESA.slogan}.`,
     "",
     EMPRESA.descricao,
+    "",
+    "## Páginas",
+    "",
+    `- [Quem somos](${SITE_URL}/quem-somos)`,
+    `- [Problema que resolvemos](${SITE_URL}/problema-que-resolvemos)`,
+    `- [Serviços](${SITE_URL}/servicos)`,
+    `- [Portfólio de sites](${SITE_URL}/portfolio-de-sites)`,
+    `- [Portfólio de tráfego](${SITE_URL}/portfolio-de-trafego)`,
     "",
     "## Serviços",
     "",
@@ -164,45 +125,49 @@ function markdownHome(): string {
   ].join("\n");
 }
 
-function markdownSobre(): string {
+function markdownQuemSomos(): string {
   return [
-    "# Sobre a Fintelman",
+    "# Quem somos",
     "",
     EMPRESA.descricao,
     "",
     ...EQUIPE.map((p) => `## ${p.nome}\n\n${p.cargo}. ${p.bio}`),
     "",
-    "## Princípios",
+    "## Como trabalhamos",
     "",
     ...PRINCIPIOS.map((p) => `- **${p.titulo}.** ${p.texto}`),
+    "",
+    "## Onde atendemos",
+    "",
+    "Empresas de todo o Brasil, negócios de brasileiros nos Estados Unidos e na Europa e empresas de Portugal. Reuniões pelo Google Meet, com tradução simultânea de voz para quem não fala português.",
     rodape(),
   ].join("\n");
 }
 
-function markdownInternacional(): string {
+function markdownProblema(): string {
   return [
-    "# Marketing digital para brasileiros nos Estados Unidos, em Portugal e na Europa",
+    "# O problema que resolvemos",
     "",
-    "Site, anúncios, Google e medição para negócios de brasileiros no exterior e empresas de Portugal. Preços em dólar e em euro. Reuniões pelo Google Meet, com tradução simultânea de voz para quem não fala português.",
+    "A empresa investe no digital e o cliente não chega. Site, anúncio, perfil no Google e redes sociais já existem; o que falta é uma peça conversar com a outra e alguém responder pelo caminho inteiro do cliente.",
     "",
-    "## Perguntas frequentes",
+    "## Onde a venda se perde",
     "",
-    perguntasMd(PERGUNTAS_INTERNACIONAL),
+    ...PROBLEMAS.map((p) => `- **${p.titulo}** ${p.texto}`),
     "",
-    "## In English",
+    "## Sinais",
     "",
-    EMPRESA.descricaoEn,
+    ...SINAIS.map((x) => `- ${x}`),
     "",
-    ...OFERTAS.filter((o) => o.valores.USD != null).map(
-      (o) => `- ${o.nomeEn}: from ${formatarPrecoEn(o.valores.USD!, "USD")} / ${formatarPrecoEn(o.valores.EUR!, "EUR")} ${UNIDADE_EN[o.unidade]}`,
-    ),
+    "## Como resolvemos: quatro frentes, um responsável",
+    "",
+    ...FRENTES.map((f) => `- **${f.nome} (${f.area}).** ${f.texto} ${SITE_URL}/servicos/${f.servico}`),
     rodape(),
   ].join("\n");
 }
 
-function markdownCases(): string {
+function markdownPortfolioDeTrafego(): string {
   return [
-    "# Cases",
+    "# Portfólio de tráfego",
     "",
     "Clientes anonimizados. Cada número tem print do gerenciador de anúncios na página.",
     "",
@@ -225,7 +190,7 @@ function markdownCases(): string {
   ].join("\n");
 }
 
-function markdownPortfolio(): string {
+function markdownPortfolioDeSites(): string {
   return [
     "# Portfólio de sites",
     "",
@@ -234,11 +199,32 @@ function markdownPortfolio(): string {
   ].join("\n");
 }
 
+function markdownInternacional(): string {
+  return [
+    "# Marketing digital para brasileiros nos Estados Unidos, em Portugal e na Europa",
+    "",
+    "Site, anúncios, Google e medição para negócios de brasileiros no exterior, empresas de Portugal e empresas estrangeiras que vendem ao Brasil. Reuniões pelo Google Meet, com tradução simultânea de voz para quem não fala português.",
+    "",
+    PROPOSTA,
+    "",
+    "## Perguntas frequentes",
+    "",
+    perguntasMd(PERGUNTAS_INTERNACIONAL),
+    "",
+    "## In English",
+    "",
+    EMPRESA.descricaoEn,
+    "",
+    "Meetings run on Google Meet with real-time speech translation. Pricing is quoted after a free diagnosis, in the currency of the client's country.",
+    rodape(),
+  ].join("\n");
+}
+
 function markdownRaioX(): string {
   return [
     "# Raio-X de site",
     "",
-    "Ferramenta gratuita que analisa um site como o Google e as IAs o veem: conteúdo no HTML sem JavaScript, título, H1, descrição, canonical, noindex, sitemap, página 404, dados estruturados, robots.txt e robôs das IAs, llms.txt, idioma, caminho de contato, Open Graph, versão para celular, HTTPS, tempo de resposta e texto alternativo das imagens.",
+    "Ferramenta gratuita que analisa um site como o Google e as IAs o veem: conteúdo no HTML sem JavaScript, título, H1, descrição, canonical, noindex, sitemap, página 404, dados estruturados, robots.txt e robôs das IAs, llms.txt, idioma, caminho de contato, Open Graph, versão para celular, HTTPS, tempo de resposta e texto alternativo das imagens. Nota de 0 a 100.",
     "",
     `Use em ${SITE_URL}/raio-x ou pela ferramenta analisar_site do servidor MCP em ${SITE_URL}/mcp.`,
     rodape(),
@@ -246,7 +232,12 @@ function markdownRaioX(): string {
 }
 
 function markdownBlog(): string {
-  return ["# Blog da Fintelman", "", ...ARTIGOS.map((a) => `- [${a.titulo}](${SITE_URL}/blog/${a.slug}): ${a.descricao}`), rodape()].join("\n");
+  return [
+    "# Blog da Fintelman",
+    "",
+    ...ARTIGOS.map((a) => `- [${a.titulo}](${SITE_URL}/blog/${a.slug}): ${a.descricao}`),
+    rodape(),
+  ].join("\n");
 }
 
 function markdownArtigo(slug: string): string {
@@ -261,24 +252,22 @@ function markdownArtigo(slug: string): string {
       ...s.paragrafos.flatMap((p) => [p, ""]),
       ...(s.lista ? [...s.lista.map((i) => `- ${i}`), ""] : []),
     ]),
-    "## Perguntas frequentes",
-    "",
-    perguntasMd(a.perguntas),
+    ...(a.perguntas.length > 0 ? ["## Perguntas frequentes", "", perguntasMd(a.perguntas)] : []),
     rodape(),
   ].join("\n");
 }
 
 export const MARKDOWN_PAGINAS: Record<string, () => string> = {
   "/": markdownHome,
+  "/quem-somos": markdownQuemSomos,
+  "/problema-que-resolvemos": markdownProblema,
   "/servicos": markdownServicos,
   ...Object.fromEntries(SERVICOS.map((s) => [`/servicos/${s.slug}`, () => markdownServico(s.slug)])),
-  "/precos": () => markdownPrecos(),
-  "/internacional": markdownInternacional,
-  "/cases": markdownCases,
-  "/portfolio": markdownPortfolio,
-  "/raio-x": markdownRaioX,
-  "/sobre": markdownSobre,
+  "/portfolio-de-sites": markdownPortfolioDeSites,
+  "/portfolio-de-trafego": markdownPortfolioDeTrafego,
   "/contato": markdownContato,
+  "/raio-x": markdownRaioX,
+  "/internacional": markdownInternacional,
   "/blog": markdownBlog,
   ...Object.fromEntries(ARTIGOS.map((a) => [`/blog/${a.slug}`, () => markdownArtigo(a.slug)])),
 };
@@ -295,38 +284,33 @@ export function llmsTxt(): string {
     "",
     ...SERVICOS.map((s) => `- [${s.nome}](${SITE_URL}/servicos/${s.slug}.md): ${s.resumo}`),
     "",
-    "## Preços (a partir de)",
-    "",
-    ...OFERTAS.map((o) => `- ${o.nome}: ${precoTexto(o.valores, o.unidade)}`),
+    PROPOSTA,
     "",
     "## Páginas",
     "",
     `- [Início](${SITE_URL}/index.md)`,
-    `- [Preços](${SITE_URL}/precos.md)`,
-    `- [Atendimento internacional](${SITE_URL}/internacional.md)`,
-    `- [Raio-X de site, ferramenta gratuita](${SITE_URL}/raio-x.md)`,
-    `- [Cases](${SITE_URL}/cases.md)`,
-    `- [Portfólio de sites](${SITE_URL}/portfolio.md)`,
-    `- [Sobre](${SITE_URL}/sobre.md)`,
+    `- [Quem somos](${SITE_URL}/quem-somos.md)`,
+    `- [Problema que resolvemos](${SITE_URL}/problema-que-resolvemos.md)`,
+    `- [Serviços](${SITE_URL}/servicos.md)`,
+    `- [Portfólio de sites](${SITE_URL}/portfolio-de-sites.md)`,
+    `- [Portfólio de tráfego](${SITE_URL}/portfolio-de-trafego.md)`,
     `- [Contato](${SITE_URL}/contato.md)`,
+    `- [Raio-X de site, ferramenta gratuita](${SITE_URL}/raio-x.md)`,
+    `- [Atendimento internacional](${SITE_URL}/internacional.md)`,
     `- [Blog](${SITE_URL}/blog.md)`,
     "",
     "## Para agentes",
     "",
-    `- Servidor MCP somente leitura: ${SITE_URL}/mcp (server card em ${SITE_URL}/.well-known/mcp/server-card.json). Ferramentas: listar_servicos, consultar_precos, analisar_site, informacoes_de_contato, perguntas_frequentes, link_whatsapp.`,
+    `- Servidor MCP somente leitura: ${SITE_URL}/mcp (server card em ${SITE_URL}/.well-known/mcp/server-card.json). Ferramentas: listar_servicos, analisar_site, informacoes_de_contato, perguntas_frequentes, link_whatsapp.`,
     "- Qualquer página responde em Markdown com `Accept: text/markdown` ou com `.md` no fim do endereço.",
     "",
     "## In English",
     "",
     EMPRESA.descricaoEn,
     "",
-    "Services and starting prices (USD / EUR):",
+    "Services:",
     "",
-    ...OFERTAS.map((o) =>
-      o.valores.USD == null
-        ? `- ${o.nomeEn}: on request`
-        : `- ${o.nomeEn}: from ${formatarPrecoEn(o.valores.USD, "USD")} / ${formatarPrecoEn(o.valores.EUR!, "EUR")} ${UNIDADE_EN[o.unidade]}`,
-    ),
+    ...SERVICOS.map((s) => `- ${s.nomeEn}: ${s.resumoEn}`),
     "",
     "Areas served: Brazil, United States, Portugal and the European Union. Ideal for Brazilian-owned businesses abroad (real estate, health, beauty, construction, services) and Portuguese-speaking companies. The website is in Brazilian Portuguese and works with browser translation. Contact: WhatsApp +55 15 99782-0279, contato@fintelmannd.com.br.",
     "",

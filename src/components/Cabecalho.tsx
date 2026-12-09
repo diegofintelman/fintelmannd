@@ -1,14 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { Marca } from "./Marca";
 
+/** As seis rotas do site institucional, na ordem do menu. */
 export const MENU = [
+  ["Início", "/"],
+  ["Quem somos", "/quem-somos"],
+  ["Problema que resolvemos", "/problema-que-resolvemos"],
   ["Serviços", "/servicos"],
-  ["Preços", "/precos"],
-  ["Cases", "/cases"],
-  ["Raio-X", "/raio-x"],
-  ["Internacional", "/internacional"],
-  ["Sobre", "/sobre"],
-  ["Blog", "/blog"],
+  ["Portfólio de sites", "/portfolio-de-sites"],
+  ["Portfólio de tráfego", "/portfolio-de-trafego"],
 ] as const;
 
 function fecharMenu() {
@@ -30,14 +30,20 @@ export function Cabecalho() {
         <Marca />
         <nav className="cabecalho__nav" aria-label="Principal">
           {MENU.map(([nome, url]) => (
-            <Link key={url} to={url} className="cabecalho__link" activeProps={{ "aria-current": "page" }}>
+            <Link
+              key={url}
+              to={url}
+              className="cabecalho__link"
+              activeOptions={{ exact: url === "/" }}
+              activeProps={{ "aria-current": "page" }}
+            >
               {nome}
             </Link>
           ))}
         </nav>
         <div className="cabecalho__acoes">
           <Link to="/contato" className="botao botao--pequeno" data-evento="cta_diagnostico_click" data-origem="cabecalho">
-            Diagnóstico gratuito
+            Fale conosco
           </Link>
           <button type="button" className="cabecalho__menu" popoverTarget="menu-movel" aria-label="Abrir menu">
             <span aria-hidden="true" />
@@ -55,20 +61,20 @@ export function Cabecalho() {
         <ul>
           {MENU.map(([nome, url]) => (
             <li key={url}>
-              <Link to={url} onClick={fecharMenu}>
+              <Link
+                to={url}
+                onClick={fecharMenu}
+                activeOptions={{ exact: url === "/" }}
+                activeProps={{ "aria-current": "page" }}
+              >
                 {nome}
               </Link>
             </li>
           ))}
-          <li>
-            <Link to="/portfolio" onClick={fecharMenu}>
-              Portfólio
-            </Link>
-          </li>
         </ul>
         <div className="menu-movel__rodape">
           <Link to="/contato" className="botao" onClick={fecharMenu} data-evento="cta_diagnostico_click" data-origem="menu-movel">
-            Pedir diagnóstico gratuito
+            Fale conosco
           </Link>
         </div>
       </nav>

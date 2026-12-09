@@ -175,7 +175,7 @@ export const ARTIGOS: readonly Artigo[] = [
       {
         titulo: "Faça o teste em segundos",
         paragrafos: [
-          "O Raio-X da Fintelman confere a maior parte desta lista de uma vez: texto no HTML, título, H1, noindex, dados estruturados, sitemap, robots.txt, página 404 e caminho de contato. É gratuito e não pede cadastro.",
+          "O Raio-X da Fintelman confere a maior parte desta lista de uma vez: texto no HTML, título, H1, noindex, dados estruturados, sitemap, robots.txt, página 404 e caminho de contato. É gratuito: a nota sai na hora, e o relatório com a explicação de cada item chega depois de um cadastro rápido.",
         ],
       },
     ],

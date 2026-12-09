@@ -4,7 +4,7 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
   tanstackStart: {
-    // src/server.ts envolve o servidor: agentes de IA, Raio-X, redirecionamentos e erros.
+    // src/server.ts envolve o servidor: agentes de IA, redirecionamentos e erros.
     server: { entry: "server" },
   },
   vite: {

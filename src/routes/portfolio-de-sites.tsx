@@ -8,14 +8,14 @@ import { PilhaDeSites } from "@/components/PilhaDeSites";
 
 type Filtro = "Todos" | SiteCategory;
 
-export const Route = createFileRoute("/portfolio")({
+export const Route = createFileRoute("/portfolio-de-sites")({
   head: () =>
     paginaHead(
-      "/portfolio",
-      `Portfólio: ${sites.length} sites e landing pages publicados | Fintelman`,
+      "/portfolio-de-sites",
+      `Portfólio de sites: ${sites.length} sites e landing pages publicados | Fintelman`,
       "Sites institucionais e landing pages feitos pela Fintelman para clínicas, consultórios, imobiliárias, construção civil e prestadores de serviço.",
       {
-        trilha: [["Portfólio", "/portfolio"]],
+        trilha: [["Portfólio de sites", "/portfolio-de-sites"]],
         extras: [
           {
             "@type": "ItemList",
@@ -30,10 +30,10 @@ export const Route = createFileRoute("/portfolio")({
         ],
       },
     ),
-  component: Portfolio,
+  component: PortfolioDeSites,
 });
 
-function Portfolio() {
+function PortfolioDeSites() {
   const [filtro, setFiltro] = useState<Filtro>("Todos");
   const existentes = useMemo(
     () => categories.filter((c) => c === "Todos" || sites.some((s) => s.categoria === c)),
@@ -41,11 +41,11 @@ function Portfolio() {
   );
   const lista = filtro === "Todos" ? sites : sites.filter((s) => s.categoria === filtro);
   return (
-    <main id="conteudo" data-origem="portfolio">
+    <main id="conteudo" data-origem="portfolio-de-sites">
       <header className="cabeca-pagina">
         <div className="container">
-          <Trilha itens={[["Portfólio", "/portfolio"]]} />
-          <p className="sobretitulo">Portfólio</p>
+          <Trilha itens={[["Portfólio de sites", "/portfolio-de-sites"]]} />
+          <p className="sobretitulo">Portfólio de sites</p>
           <h1 className="titulo-1">
             {sites.length} sites <em>no ar</em>.
           </h1>

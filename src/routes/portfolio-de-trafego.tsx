@@ -7,31 +7,31 @@ import { rastrear } from "@/lib/rastreamento";
 import { Trilha } from "@/components/Trilha";
 import { ChamadaFinal } from "@/components/ChamadaFinal";
 
-export const Route = createFileRoute("/cases")({
+export const Route = createFileRoute("/portfolio-de-trafego")({
   head: () =>
     paginaHead(
-      "/cases",
-      "Cases de tráfego pago e estrutura digital, com print | Fintelman",
-      "O que funcionou, o que não funcionou e o que aprendemos em campanhas para material de concurso, clínica de estética, mentoria de carreira e produto low-ticket. Com a tela do gerenciador.",
+      "/portfolio-de-trafego",
+      "Portfólio de tráfego pago: campanhas reais com print | Fintelman",
+      "Campanhas no Meta Ads para material de concurso, clínica de estética, mentoria de carreira e produto digital: o que funcionou, o que não funcionou e o que aprendemos. Com a tela do gerenciador.",
       {
-        trilha: [["Cases", "/cases"]],
+        trilha: [["Portfólio de tráfego", "/portfolio-de-trafego"]],
         extras: CASES.map((c) => ({
           "@type": "Article",
-          "@id": `https://www.fintelmannd.com.br/cases#${c.id}`,
+          "@id": `https://www.fintelmannd.com.br/portfolio-de-trafego#${c.id}`,
           headline: c.titulo,
           description: c.resumo,
           about: c.segmento,
           inLanguage: "pt-BR",
-          author: { "@id": "https://www.fintelmannd.com.br/sobre#diego" },
+          author: { "@id": "https://www.fintelmannd.com.br/quem-somos#diego" },
           publisher: { "@id": "https://www.fintelmannd.com.br/#organizacao" },
           image: c.imagens.map((i) => `https://www.fintelmannd.com.br${i.src}`),
         })),
       },
     ),
-  component: Cases,
+  component: PortfolioDeTrafego,
 });
 
-function Cases() {
+function PortfolioDeTrafego() {
   useEffect(() => {
     // Registra qual case foi lido quando ele entra na tela (uma vez por case).
     const vistos = new Set<string>();
@@ -52,16 +52,16 @@ function Cases() {
   }, []);
 
   return (
-    <main id="conteudo" data-origem="cases">
+    <main id="conteudo" data-origem="portfolio-de-trafego">
       <header className="cabeca-pagina">
         <div className="container">
-          <Trilha itens={[["Cases", "/cases"]]} />
-          <p className="sobretitulo">Cases</p>
+          <Trilha itens={[["Portfólio de tráfego", "/portfolio-de-trafego"]]} />
+          <p className="sobretitulo">Portfólio de tráfego</p>
           <h1 className="titulo-1">
-            Resultados com print, <em>lições sem filtro</em>.
+            Campanhas reais com print, <em>lições sem filtro</em>.
           </h1>
           <p className="texto-grande">
-            Cada case mostra o cenário, o que fizemos, o que os dados mostraram e o que levamos para os próximos
+            Cada campanha mostra o cenário, o que fizemos, o que os dados mostraram e o que levamos para os próximos
             projetos. Os clientes aparecem por segmento para preservar a privacidade deles.
           </p>
         </div>
@@ -72,7 +72,7 @@ function Cases() {
           {CASES.map((c, i) => (
             <article key={c.id} id={c.id} className="case-completo">
               <div className="case-completo__meta">
-                <span>Case {String(i + 1).padStart(2, "0")}</span>
+                <span>Campanha {String(i + 1).padStart(2, "0")}</span>
                 <span>{c.segmento}</span>
                 <span>{c.canal}</span>
                 <span>{c.objetivo}</span>

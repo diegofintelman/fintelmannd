@@ -2,11 +2,12 @@ import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { ARTIGOS, artigo } from "@/data/blog";
 import { servico } from "@/data/servicos";
 import { EQUIPE } from "@/data/empresa";
-import { artigoJsonLd, faqJsonLd, paginaHead } from "@/lib/seo";
+import { OG_PADRAO, artigoJsonLd, faqJsonLd, paginaHead } from "@/lib/seo";
 import { Perguntas } from "@/components/Perguntas";
 import { Trilha } from "@/components/Trilha";
 import { ChamadaFinal } from "@/components/ChamadaFinal";
 import { dataPorExtenso } from "@/lib/datas";
+import { RaioXMini } from "@/components/RaioXMini";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/blog/$slug")({
     const caminho = `/blog/${a.slug}`;
     const head = paginaHead(caminho, `${a.titulo} | Fintelman`, a.descricao, {
       tipo: "article",
-      imagem: `https://www.fintelmannd.com.br/og/${a.slug}.jpg`,
+      imagem: OG_PADRAO,
       trilha: [
         ["Blog", "/blog"],
         [a.titulo, caminho],
@@ -92,7 +93,7 @@ function PaginaArtigo() {
               </section>
             ))}
             {s && (
-              <aside className="raio-visual" style={{ marginTop: 56 }}>
+              <aside className="cartao-relacionado">
                 <p className="sobretitulo" style={{ marginBottom: 10 }}>
                   Serviço relacionado
                 </p>
@@ -107,6 +108,18 @@ function PaginaArtigo() {
                 </Link>
               </aside>
             )}
+            <aside className="cartao-relacionado cartao-relacionado--raio" data-origem="blog-raio-x">
+              <p className="sobretitulo" style={{ marginBottom: 10 }}>
+                Raio-X gratuito
+              </p>
+              <h2 className="titulo-3" style={{ margin: 0 }}>
+                Veja o seu site como o Google e as IAs veem
+              </h2>
+              <p className="texto" style={{ margin: "10px 0 18px" }}>
+                Dezoito verificações em poucos segundos, com nota de 0 a 100.
+              </p>
+              <RaioXMini />
+            </aside>
           </div>
         </div>
       </article>

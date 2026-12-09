@@ -6,8 +6,7 @@ import { Cabecalho } from "@/components/Cabecalho";
 import { Rodape } from "@/components/Rodape";
 import { BotaoWhatsApp } from "@/components/BotaoWhatsApp";
 import { Consentimento } from "@/components/Consentimento";
-import { MoedaProvider, moedaInicial } from "@/lib/moeda";
-import { iniciarRastreamentoDeCliques, observarTraducao } from "@/lib/rastreamento";
+import { guardarOrigemDaVisita, iniciarRastreamentoDeCliques, observarTraducao } from "@/lib/rastreamento";
 import { GTM_NOSCRIPT, SCRIPT_CONSENTIMENTO, SCRIPT_GTM, SCRIPT_JS, SCRIPT_TRADUCAO } from "@/lib/scripts";
 import { webMcpScript } from "@/lib/webmcp";
 
@@ -62,10 +61,6 @@ function ErroPagina({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRoute({
-  // Moeda decidida no servidor (país ou cookie); no navegador, lida do cookie.
-  loader: () => ({ moeda: moedaInicial() }),
-  staleTime: Infinity,
-  shouldReload: false,
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -85,7 +80,6 @@ export const Route = createRootRoute({
       { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
       { rel: "icon", href: "/favicon-192.png", type: "image/png", sizes: "192x192" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
-      { rel: "alternate", type: "application/rss+xml", title: "Blog da Fintelman", href: "/rss.xml" },
       { rel: "describedby", type: "text/plain", href: "/llms.txt" },
     ],
     scripts: [
@@ -104,7 +98,7 @@ export const Route = createRootRoute({
 
 function Casca({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR" dir="ltr">
+    <html lang="pt-BR" dir="ltr" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -120,8 +114,8 @@ function Casca({ children }: { children: ReactNode }) {
 }
 
 function Raiz() {
-  const { moeda } = Route.useLoaderData();
   useEffect(() => {
+    guardarOrigemDaVisita();
     const parar = iniciarRastreamentoDeCliques();
     const pararTraducao = observarTraducao();
     return () => {
@@ -130,12 +124,12 @@ function Raiz() {
     };
   }, []);
   return (
-    <MoedaProvider inicial={moeda}>
+    <>
       <Cabecalho />
       <Outlet />
       <Rodape />
       <BotaoWhatsApp />
       <Consentimento />
-    </MoedaProvider>
+    </>
   );
 }

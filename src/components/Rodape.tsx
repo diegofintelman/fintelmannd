@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { EMPRESA, whatsappUrl } from "@/data/empresa";
 import { SERVICOS } from "@/data/servicos";
 import { Marca } from "./Marca";
+import { MENU } from "./Cabecalho";
 
 export function Rodape() {
   return (
@@ -9,13 +10,33 @@ export function Rodape() {
       <div className="container rodape__grade">
         <div className="rodape__marca">
           <Marca />
-          <p className="rodape__slogan">
-            Estrutura digital para aquisição, autoridade e crescimento. Brasil, Estados Unidos e Europa.
-          </p>
+          <p className="rodape__slogan">Estrutura digital para aquisição, autoridade e crescimento.</p>
           <p className="rodape__frase">
             “Eu não entrego apenas anúncios. Eu ajudo a construir a estrutura que transforma atenção em oportunidade
             de negócio.”
           </p>
+        </div>
+        <div>
+          <h2 className="rodape__titulo">Fintelman</h2>
+          <ul>
+            {MENU.map(([nome, url]) => (
+              <li key={url}>
+                <Link to={url}>{nome}</Link>
+              </li>
+            ))}
+            <li>
+              <Link to="/raio-x">Raio-X de site</Link>
+            </li>
+            <li>
+              <Link to="/blog">Blog</Link>
+            </li>
+            <li>
+              <Link to="/internacional">Internacional</Link>
+            </li>
+            <li>
+              <Link to="/contato">Contato</Link>
+            </li>
+          </ul>
         </div>
         <div>
           <h2 className="rodape__titulo">Serviços</h2>
@@ -27,18 +48,6 @@ export function Rodape() {
                 </Link>
               </li>
             ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className="rodape__titulo">Fintelman</h2>
-          <ul>
-            <li><Link to="/sobre">Sobre</Link></li>
-            <li><Link to="/cases">Cases</Link></li>
-            <li><Link to="/portfolio">Portfólio</Link></li>
-            <li><Link to="/precos">Preços</Link></li>
-            <li><Link to="/internacional">Internacional</Link></li>
-            <li><Link to="/blog">Blog</Link></li>
-            <li><Link to="/raio-x">Raio-X de site</Link></li>
           </ul>
         </div>
         <div>
@@ -80,7 +89,6 @@ export function Rodape() {
           <button type="button" className="rodape__cookies" data-abrir-consentimento>
             Preferências de cookies
           </button>
-          <a href="/llms.txt">llms.txt</a>
         </p>
       </div>
     </footer>

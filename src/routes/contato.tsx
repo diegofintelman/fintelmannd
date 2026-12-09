@@ -4,19 +4,13 @@ import { EMPRESA, whatsappUrl } from "@/data/empresa";
 import { SERVICOS } from "@/data/servicos";
 import { paginaHead } from "@/lib/seo";
 import { rastrear } from "@/lib/rastreamento";
-import { useMoeda } from "@/lib/moeda";
-import type { Moeda } from "@/data/precos";
 import { Trilha } from "@/components/Trilha";
 import { IconeWhatsApp } from "@/components/BotaoWhatsApp";
 
 const PAISES = ["Brasil", "Estados Unidos", "Portugal", "Outro país da Europa", "Outro país"] as const;
 
-// Faixas de verba na moeda de quem acessa (Brasil vê só reais).
-const VERBAS: Record<Moeda, readonly string[]> = {
-  BRL: ["Ainda não anuncio", "Até R$ 3 mil por mês", "De R$ 3 mil a R$ 10 mil por mês", "Acima de R$ 10 mil por mês"],
-  USD: ["Ainda não anuncio", "Até US$ 1 mil por mês", "De US$ 1 mil a US$ 5 mil por mês", "Acima de US$ 5 mil por mês"],
-  EUR: ["Ainda não anuncio", "Até € 1 mil por mês", "De € 1 mil a € 5 mil por mês", "Acima de € 5 mil por mês"],
-};
+// Verba que o cliente já investe em anúncios (pergunta de qualificação, não é preço nosso).
+const VERBAS = ["Ainda não anuncio", "Até R$ 3 mil por mês", "De R$ 3 mil a R$ 10 mil por mês", "Acima de R$ 10 mil por mês"] as const;
 
 export const Route = createFileRoute("/contato")({
   validateSearch: (s: Record<string, unknown>): { servico?: string } =>
@@ -42,7 +36,6 @@ export const Route = createFileRoute("/contato")({
 
 function Contato() {
   const { servico } = Route.useSearch();
-  const { moeda } = useMoeda();
   const [enviado, setEnviado] = useState<string | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const iniciou = useRef(false);
@@ -204,7 +197,7 @@ function Contato() {
                   <label htmlFor="f-verba">Quanto investe em anúncios hoje</label>
                   <select id="f-verba" name="verba" defaultValue="">
                     <option value="">Prefiro não dizer</option>
-                    {VERBAS[moeda].map((v) => (
+                    {VERBAS.map((v) => (
                       <option key={v}>{v}</option>
                     ))}
                   </select>
@@ -214,7 +207,7 @@ function Contato() {
                   <textarea id="f-mensagem" name="mensagem" rows={4} />
                 </div>
                 {erro && (
-                  <p className="raio-erro" role="alert" style={{ marginTop: 0 }}>
+                  <p className="form-erro" role="alert" style={{ marginTop: 0 }}>
                     {erro}
                   </p>
                 )}

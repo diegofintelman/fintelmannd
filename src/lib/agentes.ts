@@ -5,8 +5,7 @@
 // - /.well-known/mcp/server-card.json e servidor MCP somente leitura em /mcp
 // Descrições das ferramentas em inglês: é a camada que agentes de fora do Brasil leem.
 import { EMPRESA, SITE_URL, whatsappUrl } from "@/data/empresa";
-import { ehMoeda } from "@/data/precos";
-import { MARKDOWN_PAGINAS, llmsTxt, markdownContato, markdownFaq, markdownPrecos, markdownServicos } from "./markdown";
+import { MARKDOWN_PAGINAS, llmsTxt, markdownContato, markdownFaq, markdownServicos } from "./markdown";
 import { ErroRaioX, analisarSite, raioXMarkdown } from "./raio-x";
 
 const MCP_PROTOCOLO = "2025-06-18";
@@ -66,22 +65,10 @@ const FERRAMENTAS: Ferramenta[] = [
     name: "listar_servicos",
     title: "Services",
     description:
-      "Lists the services of Fintelman Negócios Digitais (Brazilian digital growth studio): websites and landing pages, Meta and Google Ads, conversion tracking, Google Business Profile / local SEO / GEO, ad creatives and content, white-label websites for agencies. Includes starting prices in BRL, USD and EUR. Output in Portuguese with English summaries.",
+      "Lists the services of Fintelman Negócios Digitais (Brazilian digital growth studio): websites and landing pages, Meta and Google Ads, conversion tracking, Google Business Profile / local SEO / GEO, ad creatives and content, white-label websites for agencies. Pricing is quoted after a free diagnosis. Output in Portuguese with English summaries.",
     inputSchema: { type: "object", properties: {} },
     annotations: { readOnlyHint: true, openWorldHint: false },
     executar: () => markdownServicos(),
-  },
-  {
-    name: "consultar_precos",
-    title: "Prices",
-    description:
-      "Starting prices of every Fintelman offer. Optional currency: BRL (companies in Brazil), USD (United States and rest of the world) or EUR (Europe). Final price comes after a free diagnosis.",
-    inputSchema: {
-      type: "object",
-      properties: { moeda: { type: "string", enum: ["BRL", "USD", "EUR"], description: "Currency code, optional." } },
-    },
-    annotations: { readOnlyHint: true, openWorldHint: false },
-    executar: (args) => markdownPrecos(ehMoeda(args["moeda"]) ? args["moeda"] : undefined),
   },
   {
     name: "analisar_site",
@@ -115,7 +102,7 @@ const FERRAMENTAS: Ferramenta[] = [
   {
     name: "perguntas_frequentes",
     title: "FAQ",
-    description: "Frequently asked questions: scope, international clients, meetings with translation, pricing, guarantees and account ownership.",
+    description: "Frequently asked questions: scope, international clients, meetings with translation, how proposals work, guarantees and account ownership.",
     inputSchema: { type: "object", properties: {} },
     annotations: { readOnlyHint: true, openWorldHint: false },
     executar: () => markdownFaq(),
@@ -170,7 +157,7 @@ async function responderRpc(pedido: RpcPedido): Promise<object | null> {
         capabilities: { tools: { listChanged: false } },
         serverInfo: { name: "fintelman-negocios-digitais", title: EMPRESA.nome, version: MCP_VERSAO },
         instructions:
-          "Public information about Fintelman Negócios Digitais, a Brazilian digital growth studio serving Brazil, the US, Portugal and Europe (prices in BRL, USD, EUR). Also offers a free website X-ray tool (analisar_site). Contact happens through WhatsApp, opened by the person.",
+          "Public information about Fintelman Negócios Digitais, a Brazilian digital growth studio serving Brazil, the US, Portugal and Europe. Also offers a free website X-ray tool (analisar_site). Contact happens through WhatsApp, opened by the person.",
       });
     case "ping":
       return ok({});
@@ -214,7 +201,7 @@ function serverCard(): Response {
     protocolVersion: MCP_PROTOCOLO,
     serverInfo: { name: "fintelman-negocios-digitais", title: EMPRESA.nome, version: MCP_VERSAO },
     description:
-      "Read-only MCP server of Fintelman Negócios Digitais: services, prices in BRL/USD/EUR, contact, FAQ and a free website X-ray for SEO and AI-readiness. No authentication.",
+      "Read-only MCP server of Fintelman Negócios Digitais: services, contact, FAQ and a free website X-ray for SEO and AI-readiness. No authentication.",
     documentationUrl: `${SITE_URL}/llms.txt`,
     transport: { type: "streamable-http", endpoint: `${SITE_URL}/mcp` },
     capabilities: { tools: { listChanged: false } },

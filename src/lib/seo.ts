@@ -2,48 +2,15 @@
 // As descrições de máquina (description dos nós) levam também o resumo em inglês: é a camada
 // que as IAs leem para recomendar a empresa fora do Brasil, sem versão em inglês do site.
 import { AREAS, ATUALIZADO_EM, EMPRESA, EQUIPE, SITE_URL } from "@/data/empresa";
-import { MOEDAS, OFERTAS, type Moeda, type Oferta } from "@/data/precos";
-import type { Pergunta, Servico } from "@/data/servicos";
+import { SERVICOS, type Pergunta, type Servico } from "@/data/servicos";
 import type { Artigo } from "@/data/blog";
 
 export const OG_PADRAO = `${SITE_URL}/og/fintelman.jpg`;
 const ID_ORG = `${SITE_URL}/#organizacao`;
 const ID_SITE = `${SITE_URL}/#site`;
+const pessoaId = (id: string) => `${SITE_URL}/quem-somos#${id}`;
 
-const REGIAO_POR_MOEDA: Record<Moeda, string[]> = {
-  BRL: ["BR"],
-  USD: ["US", "CA", "MX", "AU", "AE"],
-  EUR: ["PT", "ES", "FR", "DE", "IT", "NL", "BE", "IE", "AT", "LU", "CH", "GB"],
-};
-
-const UNIDADE_CODIGO = { mes: "MON", projeto: "C62", site: "C62" } as const;
-
-export function ofertaJsonLd(o: Oferta) {
-  return MOEDAS.flatMap((moeda) => {
-    const valor = o.valores[moeda];
-    if (valor == null) return [];
-    return [
-      {
-        "@type": "Offer",
-        name: `${o.nome} (${moeda})`,
-        url: `${SITE_URL}/precos#${o.id}`,
-        priceCurrency: moeda,
-        price: valor,
-        availability: "https://schema.org/InStock",
-        eligibleRegion: REGIAO_POR_MOEDA[moeda].map((c) => ({ "@type": "Country", name: c })),
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: valor,
-          priceCurrency: moeda,
-          unitCode: UNIDADE_CODIGO[o.unidade],
-          referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: UNIDADE_CODIGO[o.unidade] },
-          description: "Preço inicial (a partir de). Starting price.",
-        },
-      },
-    ];
-  });
-}
-
+// Regra do Diego (2026-12-09): nenhum preço no site, nem nos dados estruturados.
 export function organizacaoJsonLd() {
   return {
     "@type": ["Organization", "ProfessionalService"],
@@ -58,8 +25,8 @@ export function organizacaoJsonLd() {
     email: EMPRESA.email,
     telephone: `+${EMPRESA.whatsapp}`,
     foundingDate: EMPRESA.fundacao,
-    founder: { "@id": `${SITE_URL}/sobre#diego` },
-    employee: EQUIPE.map((p) => ({ "@id": `${SITE_URL}/sobre#${p.id}` })),
+    founder: { "@id": pessoaId("diego") },
+    employee: EQUIPE.map((p) => ({ "@id": pessoaId(p.id) })),
     address: {
       "@type": "PostalAddress",
       addressLocality: EMPRESA.cidade,
@@ -71,8 +38,6 @@ export function organizacaoJsonLd() {
         ? { "@type": "AdministrativeArea", name: `${a.nome} (${a.nomeEn})` }
         : { "@type": "Country", name: a.nome, alternateName: a.nomeEn, identifier: a.codigo },
     ),
-    currenciesAccepted: "BRL, USD, EUR",
-    priceRange: "R$ 200 - R$ 1.500 · US$ 300 - US$ 2,400 · € 280 - € 2.200",
     knowsAbout: [
       "Criação de sites e landing pages",
       "Tráfego pago (Meta Ads, Google Ads)",
@@ -93,12 +58,11 @@ export function organizacaoJsonLd() {
     sameAs: [EMPRESA.instagram],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Serviços e preços",
-      url: `${SITE_URL}/precos`,
-      itemListElement: OFERTAS.map((o) => ({
-        "@type": "OfferCatalog",
-        name: `${o.nome} · ${o.nomeEn}`,
-        itemListElement: ofertaJsonLd(o),
+      name: "Serviços",
+      url: `${SITE_URL}/servicos`,
+      itemListElement: SERVICOS.map((s) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: s.nome, url: `${SITE_URL}/servicos/${s.slug}` },
       })),
     },
   };
@@ -118,7 +82,7 @@ export function siteJsonLd() {
 export function pessoasJsonLd() {
   return EQUIPE.map((p) => ({
     "@type": "Person",
-    "@id": `${SITE_URL}/sobre#${p.id}`,
+    "@id": pessoaId(p.id),
     name: p.nome,
     jobTitle: p.cargo,
     description: `${p.bio} ${p.cargoEn}.`,
@@ -128,7 +92,7 @@ export function pessoasJsonLd() {
   }));
 }
 
-export function servicoJsonLd(s: Servico, ofertas: Oferta[]) {
+export function servicoJsonLd(s: Servico) {
   return {
     "@type": "Service",
     "@id": `${SITE_URL}/servicos/${s.slug}#servico`,
@@ -144,7 +108,6 @@ export function servicoJsonLd(s: Servico, ofertas: Oferta[]) {
       serviceUrl: `${SITE_URL}/contato`,
       availableLanguage: "pt-BR",
     },
-    offers: ofertas.flatMap(ofertaJsonLd),
   };
 }
 
@@ -160,6 +123,7 @@ export function faqJsonLd(perguntas: readonly Pergunta[], caminho: string) {
   };
 }
 
+
 export function artigoJsonLd(a: Artigo) {
   return {
     "@type": "BlogPosting",
@@ -169,9 +133,9 @@ export function artigoJsonLd(a: Artigo) {
     datePublished: a.publicado,
     dateModified: a.atualizado,
     inLanguage: "pt-BR",
-    author: { "@id": `${SITE_URL}/sobre#diego` },
+    author: { "@id": pessoaId("diego") },
     publisher: { "@id": ID_ORG },
-    image: `${SITE_URL}/og/${a.slug}.jpg`,
+    image: OG_PADRAO,
     mainEntityOfPage: `${SITE_URL}/blog/${a.slug}`,
   };
 }

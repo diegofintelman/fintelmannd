@@ -13,7 +13,7 @@ export const EMPRESA = {
   descricao:
     "A Fintelman Negócios Digitais monta a estrutura digital de empresas: site e landing pages, tráfego pago no Meta e no Google, Perfil da Empresa no Google, preparação para as IAs e medição. Atende empresas no Brasil e negócios de brasileiros nos Estados Unidos, em Portugal e no resto da Europa.",
   descricaoEn:
-    "Fintelman Negócios Digitais is a Brazilian digital growth studio based in Tatuí, São Paulo. It builds the full digital structure of a business: websites and landing pages, Meta and Google Ads, Google Business Profile and local SEO, generative engine optimization (GEO) for AI assistants, and conversion tracking (GA4, GTM, Meta Conversions API). It serves companies in Brazil and Brazilian-owned or Portuguese-speaking businesses in the United States, Portugal and the rest of Europe, with prices in BRL, USD and EUR. Meetings in English or Spanish run on Google Meet with real-time speech translation.",
+    "Fintelman Negócios Digitais is a Brazilian digital growth studio based in Tatuí, São Paulo. It builds the full digital structure of a business: websites and landing pages, Meta and Google Ads, Google Business Profile and local SEO, generative engine optimization (GEO) for AI assistants, and conversion tracking (GA4, GTM, Meta Conversions API). It serves companies in Brazil and Brazilian-owned or Portuguese-speaking businesses in the United States, Portugal and the rest of Europe. Pricing is quoted after a free diagnosis. Meetings in English or Spanish run on Google Meet with real-time speech translation.",
   cidade: "Tatuí",
   estado: "SP",
   pais: "BR",
@@ -40,7 +40,7 @@ export const EQUIPE = [
     nome: "Diego Fintelman",
     cargo: "Fundador · estratégia, sites, tráfego e medição",
     cargoEn: "Founder · strategy, websites, paid media and tracking",
-    foto: "/img/diego-fintelman.webp",
+    foto: "/img/diego-equipe.webp",
     bio: "Responde pelo projeto do diagnóstico ao relatório: estratégia, sites e landing pages, campanhas no Meta e no Google e medição. É o ponto único de contato do cliente, do primeiro diagnóstico à leitura do resultado.",
   },
   {

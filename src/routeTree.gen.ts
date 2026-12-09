@@ -10,17 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as CasesRouteImport } from './routes/cases'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as InternacionalRouteImport } from './routes/internacional'
 import { Route as PoliticaDePrivacidadeRouteImport } from './routes/politica-de-privacidade'
-import { Route as PortfolioRouteImport } from './routes/portfolio'
-import { Route as PrecosRouteImport } from './routes/precos'
+import { Route as PortfolioDeSitesRouteImport } from './routes/portfolio-de-sites'
+import { Route as PortfolioDeTrafegoRouteImport } from './routes/portfolio-de-trafego'
+import { Route as ProblemaQueResolvemosRouteImport } from './routes/problema-que-resolvemos'
+import { Route as QuemSomosRouteImport } from './routes/quem-somos'
 import { Route as RaioXRouteImport } from './routes/raio-x'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as ServicosIndexRouteImport } from './routes/servicos/index'
@@ -29,11 +29,6 @@ import { Route as ServicosSlugRouteImport } from './routes/servicos/$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CasesRoute = CasesRouteImport.update({
-  id: '/cases',
-  path: '/cases',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContatoRoute = ContatoRouteImport.update({
@@ -51,14 +46,24 @@ const PoliticaDePrivacidadeRoute = PoliticaDePrivacidadeRouteImport.update({
   path: '/politica-de-privacidade',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PortfolioRoute = PortfolioRouteImport.update({
-  id: '/portfolio',
-  path: '/portfolio',
+const PortfolioDeSitesRoute = PortfolioDeSitesRouteImport.update({
+  id: '/portfolio-de-sites',
+  path: '/portfolio-de-sites',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PrecosRoute = PrecosRouteImport.update({
-  id: '/precos',
-  path: '/precos',
+const PortfolioDeTrafegoRoute = PortfolioDeTrafegoRouteImport.update({
+  id: '/portfolio-de-trafego',
+  path: '/portfolio-de-trafego',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProblemaQueResolvemosRoute = ProblemaQueResolvemosRouteImport.update({
+  id: '/problema-que-resolvemos',
+  path: '/problema-que-resolvemos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuemSomosRoute = QuemSomosRouteImport.update({
+  id: '/quem-somos',
+  path: '/quem-somos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RaioXRoute = RaioXRouteImport.update({
@@ -79,11 +84,6 @@ const RssDotxmlRoute = RssDotxmlRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SobreRoute = SobreRouteImport.update({
-  id: '/sobre',
-  path: '/sobre',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -109,17 +109,17 @@ const ServicosSlugRoute = ServicosSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/cases': typeof CasesRoute
   '/contato': typeof ContatoRoute
   '/internacional': typeof InternacionalRoute
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
-  '/portfolio': typeof PortfolioRoute
-  '/precos': typeof PrecosRoute
+  '/portfolio-de-sites': typeof PortfolioDeSitesRoute
+  '/portfolio-de-trafego': typeof PortfolioDeTrafegoRoute
+  '/problema-que-resolvemos': typeof ProblemaQueResolvemosRoute
+  '/quem-somos': typeof QuemSomosRoute
   '/raio-x': typeof RaioXRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/sobre': typeof SobreRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/blog/': typeof BlogIndexRoute
@@ -127,17 +127,17 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/cases': typeof CasesRoute
   '/contato': typeof ContatoRoute
   '/internacional': typeof InternacionalRoute
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
-  '/portfolio': typeof PortfolioRoute
-  '/precos': typeof PrecosRoute
+  '/portfolio-de-sites': typeof PortfolioDeSitesRoute
+  '/portfolio-de-trafego': typeof PortfolioDeTrafegoRoute
+  '/problema-que-resolvemos': typeof ProblemaQueResolvemosRoute
+  '/quem-somos': typeof QuemSomosRoute
   '/raio-x': typeof RaioXRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/sobre': typeof SobreRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/blog': typeof BlogIndexRoute
@@ -146,17 +146,17 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/cases': typeof CasesRoute
   '/contato': typeof ContatoRoute
   '/internacional': typeof InternacionalRoute
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
-  '/portfolio': typeof PortfolioRoute
-  '/precos': typeof PrecosRoute
+  '/portfolio-de-sites': typeof PortfolioDeSitesRoute
+  '/portfolio-de-trafego': typeof PortfolioDeTrafegoRoute
+  '/problema-que-resolvemos': typeof ProblemaQueResolvemosRoute
+  '/quem-somos': typeof QuemSomosRoute
   '/raio-x': typeof RaioXRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/sobre': typeof SobreRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/blog/': typeof BlogIndexRoute
@@ -166,17 +166,17 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/cases'
     | '/contato'
     | '/internacional'
     | '/politica-de-privacidade'
-    | '/portfolio'
-    | '/precos'
+    | '/portfolio-de-sites'
+    | '/portfolio-de-trafego'
+    | '/problema-que-resolvemos'
+    | '/quem-somos'
     | '/raio-x'
     | '/robots.txt'
     | '/rss.xml'
     | '/sitemap.xml'
-    | '/sobre'
     | '/blog/$slug'
     | '/servicos/$slug'
     | '/blog/'
@@ -184,17 +184,17 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/cases'
     | '/contato'
     | '/internacional'
     | '/politica-de-privacidade'
-    | '/portfolio'
-    | '/precos'
+    | '/portfolio-de-sites'
+    | '/portfolio-de-trafego'
+    | '/problema-que-resolvemos'
+    | '/quem-somos'
     | '/raio-x'
     | '/robots.txt'
     | '/rss.xml'
     | '/sitemap.xml'
-    | '/sobre'
     | '/blog/$slug'
     | '/servicos/$slug'
     | '/blog'
@@ -202,17 +202,17 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/cases'
     | '/contato'
     | '/internacional'
     | '/politica-de-privacidade'
-    | '/portfolio'
-    | '/precos'
+    | '/portfolio-de-sites'
+    | '/portfolio-de-trafego'
+    | '/problema-que-resolvemos'
+    | '/quem-somos'
     | '/raio-x'
     | '/robots.txt'
     | '/rss.xml'
     | '/sitemap.xml'
-    | '/sobre'
     | '/blog/$slug'
     | '/servicos/$slug'
     | '/blog/'
@@ -221,17 +221,17 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  CasesRoute: typeof CasesRoute
   ContatoRoute: typeof ContatoRoute
   InternacionalRoute: typeof InternacionalRoute
   PoliticaDePrivacidadeRoute: typeof PoliticaDePrivacidadeRoute
-  PortfolioRoute: typeof PortfolioRoute
-  PrecosRoute: typeof PrecosRoute
+  PortfolioDeSitesRoute: typeof PortfolioDeSitesRoute
+  PortfolioDeTrafegoRoute: typeof PortfolioDeTrafegoRoute
+  ProblemaQueResolvemosRoute: typeof ProblemaQueResolvemosRoute
+  QuemSomosRoute: typeof QuemSomosRoute
   RaioXRoute: typeof RaioXRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  SobreRoute: typeof SobreRoute
   BlogSlugRoute: typeof BlogSlugRoute
   ServicosSlugRoute: typeof ServicosSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
@@ -245,13 +245,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cases': {
-      id: '/cases'
-      path: '/cases'
-      fullPath: '/cases'
-      preLoaderRoute: typeof CasesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contato': {
@@ -275,18 +268,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PoliticaDePrivacidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/portfolio': {
-      id: '/portfolio'
-      path: '/portfolio'
-      fullPath: '/portfolio'
-      preLoaderRoute: typeof PortfolioRouteImport
+    '/portfolio-de-sites': {
+      id: '/portfolio-de-sites'
+      path: '/portfolio-de-sites'
+      fullPath: '/portfolio-de-sites'
+      preLoaderRoute: typeof PortfolioDeSitesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/precos': {
-      id: '/precos'
-      path: '/precos'
-      fullPath: '/precos'
-      preLoaderRoute: typeof PrecosRouteImport
+    '/portfolio-de-trafego': {
+      id: '/portfolio-de-trafego'
+      path: '/portfolio-de-trafego'
+      fullPath: '/portfolio-de-trafego'
+      preLoaderRoute: typeof PortfolioDeTrafegoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/problema-que-resolvemos': {
+      id: '/problema-que-resolvemos'
+      path: '/problema-que-resolvemos'
+      fullPath: '/problema-que-resolvemos'
+      preLoaderRoute: typeof ProblemaQueResolvemosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quem-somos': {
+      id: '/quem-somos'
+      path: '/quem-somos'
+      fullPath: '/quem-somos'
+      preLoaderRoute: typeof QuemSomosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/raio-x': {
@@ -315,13 +322,6 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sobre': {
-      id: '/sobre'
-      path: '/sobre'
-      fullPath: '/sobre'
-      preLoaderRoute: typeof SobreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -357,17 +357,17 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  CasesRoute: CasesRoute,
   ContatoRoute: ContatoRoute,
   InternacionalRoute: InternacionalRoute,
   PoliticaDePrivacidadeRoute: PoliticaDePrivacidadeRoute,
-  PortfolioRoute: PortfolioRoute,
-  PrecosRoute: PrecosRoute,
+  PortfolioDeSitesRoute: PortfolioDeSitesRoute,
+  PortfolioDeTrafegoRoute: PortfolioDeTrafegoRoute,
+  ProblemaQueResolvemosRoute: ProblemaQueResolvemosRoute,
+  QuemSomosRoute: QuemSomosRoute,
   RaioXRoute: RaioXRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   RssDotxmlRoute: RssDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  SobreRoute: SobreRoute,
   BlogSlugRoute: BlogSlugRoute,
   ServicosSlugRoute: ServicosSlugRoute,
   BlogIndexRoute: BlogIndexRoute,

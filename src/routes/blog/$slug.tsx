@@ -20,7 +20,7 @@ export const Route = createFileRoute("/blog/$slug")({
     const caminho = `/blog/${a.slug}`;
     const head = paginaHead(caminho, `${a.titulo} | Fintelman`, a.descricao, {
       tipo: "article",
-      imagem: `https://fintelmannd.com.br/og/${a.slug}.jpg`,
+      imagem: `https://www.fintelmannd.com.br/og/${a.slug}.jpg`,
       trilha: [
         ["Blog", "/blog"],
         [a.titulo, caminho],

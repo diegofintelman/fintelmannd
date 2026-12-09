@@ -10,7 +10,7 @@
   // global_fetch_strictly_public: o Raio-X consegue analisar o próprio fintelmannd.com.br pela internet pública.
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   // Domínios personalizados deste Worker (a lista substitui a do painel a cada deploy).
-  // www redireciona para o domínio principal; portifolio.* redireciona para /cases (ver src/server.ts).
+  // o domínio sem www redireciona para o www (endereço principal); portifolio.* redireciona para /cases (ver src/server.ts).
   "routes": [
     { "pattern": "fintelmannd.com.br", "custom_domain": true },
     { "pattern": "www.fintelmannd.com.br", "custom_domain": true },

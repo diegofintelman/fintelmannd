@@ -50,11 +50,12 @@ const REDIRECIONAMENTOS: Record<string, string> = {
 
 function redirecionamento(url: URL): Response | null {
   const host = url.hostname.toLowerCase();
-  if (host === "www.fintelmannd.com.br") {
-    return Response.redirect(`https://fintelmannd.com.br${url.pathname}${url.search}`, 301);
+  // Endereço principal é o www (o mesmo que o Google já indexou; a zona da Cloudflare também redireciona o domínio sem www).
+  if (host === "fintelmannd.com.br") {
+    return Response.redirect(`https://www.fintelmannd.com.br${url.pathname}${url.search}`, 301);
   }
   if (host === "portifolio.fintelmannd.com.br") {
-    return Response.redirect("https://fintelmannd.com.br/cases", 301);
+    return Response.redirect("https://www.fintelmannd.com.br/cases", 301);
   }
   const caminho = url.pathname.replace(/\/+$/, "") || "/";
   const destino = REDIRECIONAMENTOS[caminho.toLowerCase()];
@@ -121,7 +122,7 @@ async function raioX(request: Request, url: URL, ctx: unknown): Promise<Response
   const alvo = url.searchParams.get("url") ?? "";
   const ip = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for") ?? "local";
   const cache = (globalThis as { caches?: { default?: Cache } }).caches?.default;
-  const chave = new Request(`https://fintelmannd.com.br/__raio-x?u=${encodeURIComponent(alvo.trim().toLowerCase())}`);
+  const chave = new Request(`https://www.fintelmannd.com.br/__raio-x?u=${encodeURIComponent(alvo.trim().toLowerCase())}`);
   if (cache) {
     const salvo = await cache.match(chave);
     if (salvo) return salvo;

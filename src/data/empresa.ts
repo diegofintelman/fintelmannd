@@ -1,7 +1,7 @@
 // Dados da empresa: única fonte para páginas, JSON-LD, llms.txt, Markdown e servidor MCP.
 // Fonte dos dados: 00_empresa/site-fintelmannd/RELATORIO-TECNICO-fintelmannd.md (seção 7).
 
-export const SITE_URL = "https://fintelmannd.com.br";
+export const SITE_URL = "https://www.fintelmannd.com.br";
 
 /** Data do build (vite.config.ts). Vai no sitemap, no JSON-LD e no Markdown para agentes. */
 export const ATUALIZADO_EM: string = __BUILD_DATE__;

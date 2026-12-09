@@ -40,7 +40,7 @@ export const Route = createFileRoute("/precos")({
         extras: [
           {
             "@type": "OfferCatalog",
-            "@id": "https://fintelmannd.com.br/precos#catalogo",
+            "@id": "https://www.fintelmannd.com.br/precos#catalogo",
             name: "Fintelman Negócios Digitais: preços",
             itemListElement: OFERTAS.flatMap((o) => ofertaJsonLd(o)),
           },

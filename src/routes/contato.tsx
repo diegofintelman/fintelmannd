@@ -31,8 +31,8 @@ export const Route = createFileRoute("/contato")({
         extras: [
           {
             "@type": "ContactPage",
-            "@id": "https://fintelmannd.com.br/contato#pagina",
-            about: { "@id": "https://fintelmannd.com.br/#organizacao" },
+            "@id": "https://www.fintelmannd.com.br/contato#pagina",
+            about: { "@id": "https://www.fintelmannd.com.br/#organizacao" },
           },
         ],
       },

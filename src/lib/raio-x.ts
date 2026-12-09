@@ -35,7 +35,7 @@ export class ErroRaioX extends Error {
   }
 }
 
-const UA = "Mozilla/5.0 (compatible; FintelmanRaioX/1.0; +https://fintelmannd.com.br/raio-x)";
+const UA = "Mozilla/5.0 (compatible; FintelmanRaioX/1.0; +https://www.fintelmannd.com.br/raio-x)";
 const LIMITE_HTML = 2_500_000;
 const LIMITE_AUX = 300_000;
 
@@ -575,6 +575,6 @@ export function raioXMarkdown(r: ResultadoRaioX): string {
     "",
     ...linhas,
     "",
-    `Análise completa e explicada: https://fintelmannd.com.br/raio-x?url=${encodeURIComponent(r.url)}`,
+    `Análise completa e explicada: https://www.fintelmannd.com.br/raio-x?url=${encodeURIComponent(r.url)}`,
   ].join("\n");
 }

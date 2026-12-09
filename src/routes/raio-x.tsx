@@ -57,14 +57,14 @@ export const Route = createFileRoute("/raio-x")({
           {
             "@type": "WebApplication",
             name: "Raio-X de site da Fintelman",
-            url: "https://fintelmannd.com.br/raio-x",
+            url: "https://www.fintelmannd.com.br/raio-x",
             applicationCategory: "BusinessApplication",
             operatingSystem: "Web",
             inLanguage: "pt-BR",
             description:
               "Free tool that checks whether a website is readable by Google and AI assistants (server-rendered content, title, structured data, robots.txt rules for AI crawlers, sitemap, llms.txt, contact path).",
             offers: { "@type": "Offer", price: 0, priceCurrency: "BRL" },
-            provider: { "@id": "https://fintelmannd.com.br/#organizacao" },
+            provider: { "@id": "https://www.fintelmannd.com.br/#organizacao" },
           },
           faqJsonLd(PERGUNTAS_RAIO, "/raio-x"),
         ],

@@ -16,11 +16,11 @@ export const Route = createFileRoute("/blog/")({
         extras: [
           {
             "@type": "Blog",
-            "@id": "https://fintelmannd.com.br/blog#blog",
+            "@id": "https://www.fintelmannd.com.br/blog#blog",
             name: "Blog da Fintelman",
             inLanguage: "pt-BR",
-            publisher: { "@id": "https://fintelmannd.com.br/#organizacao" },
-            blogPost: ARTIGOS.map((a) => ({ "@id": `https://fintelmannd.com.br/blog/${a.slug}#artigo` })),
+            publisher: { "@id": "https://www.fintelmannd.com.br/#organizacao" },
+            blogPost: ARTIGOS.map((a) => ({ "@id": `https://www.fintelmannd.com.br/blog/${a.slug}#artigo` })),
           },
         ],
       },

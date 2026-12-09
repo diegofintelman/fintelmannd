@@ -19,8 +19,8 @@ export const Route = createFileRoute("/sobre")({
         extras: [
           {
             "@type": "AboutPage",
-            "@id": "https://fintelmannd.com.br/sobre#pagina",
-            about: { "@id": "https://fintelmannd.com.br/#organizacao" },
+            "@id": "https://www.fintelmannd.com.br/sobre#pagina",
+            about: { "@id": "https://www.fintelmannd.com.br/#organizacao" },
           },
           ...pessoasJsonLd(),
         ],

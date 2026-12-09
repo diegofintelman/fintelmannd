@@ -1,35 +1,25 @@
 {
-  // Hospedagem na Cloudflare Workers (Static Assets) — substitui a Vercel.
-  // Build: `npm run build` gera ./dist; deploy: `npx wrangler deploy`.
+  // Hospedagem na Cloudflare Workers com SSR (TanStack Start + Nitro, preset cloudflare-module).
+  // `npm run build` gera .output/ e um .output/server/wrangler.json a partir deste arquivo:
+  // o Nitro preenche "main", a pasta de "assets", "no_bundle" e "rules". Não declarar esses campos aqui.
+  // Deploy: `npm run deploy` (só com o OK do Diego). Prévia sem afetar o domínio: `npm run deploy:preview`.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "fintelmannd",
-  "main": "worker/index.ts",
   "compatibility_date": "2026-11-03",
+  // nodejs_compat: exigido pelo runtime do Nitro.
+  // global_fetch_strictly_public: o Raio-X consegue analisar o próprio fintelmannd.com.br pela internet pública.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   // Domínios personalizados deste Worker (a lista substitui a do painel a cada deploy).
-  // portifolio.* foi incorporado à rota /trafego: o Worker redireciona (301).
+  // www redireciona para o domínio principal; portifolio.* redireciona para /cases (ver src/server.ts).
   "routes": [
     { "pattern": "fintelmannd.com.br", "custom_domain": true },
     { "pattern": "www.fintelmannd.com.br", "custom_domain": true },
     { "pattern": "portifolio.fintelmannd.com.br", "custom_domain": true }
   ],
+  // Arquivos de public/ são servidos direto pela Cloudflare; o resto (páginas, Markdown, /mcp, /api) vai ao Worker.
   "assets": {
-    "directory": "./dist",
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
-    // O Worker roda antes das páginas (negociação de Markdown e /.well-known),
-    // mas arquivos estáticos pesados são servidos direto, sem consumir requisições.
-    "run_worker_first": [
-      "/*",
-      "!/assets/*",
-      "!/previews/*",
-      "!/favicon.png",
-      "!/og-image.jpg",
-      "!/placeholder.svg",
-      "!/llms.txt",
-      "!/llms-full.txt",
-      "!/robots.txt",
-      "!/sitemap.xml"
-    ]
+    "not_found_handling": "none"
   },
   "observability": { "enabled": true }
 }

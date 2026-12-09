@@ -1,18 +1,16 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react-swc";
-import path from "path";
-import { componentTagger } from "lovable-tagger";
+// @lovable.dev/vite-tanstack-config já inclui TanStack Start, React, Tailwind, tsconfig paths,
+// nitro (build para Cloudflare) e o alias @. Não adicionar esses plugins de novo.
+import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
-// https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
-  server: {
-    host: "::",
-    port: 8080,
+export default defineConfig({
+  tanstackStart: {
+    // src/server.ts envolve o servidor: agentes de IA, Raio-X, redirecionamentos e erros.
+    server: { entry: "server" },
   },
-  plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
+  vite: {
+    define: {
+      // Data do build: lastmod do sitemap, dateModified do JSON-LD e Markdown para agentes.
+      __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)),
     },
   },
-}));
+});

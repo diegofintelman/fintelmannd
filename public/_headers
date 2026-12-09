@@ -1,2 +1,8 @@
-/*
-  Link: </llms.txt>; rel="describedby"
+/img/*
+  cache-control: public, max-age=2592000
+/previews/*
+  cache-control: public, max-age=2592000
+/cases/*
+  cache-control: public, max-age=2592000
+/og/*
+  cache-control: public, max-age=86400

@@ -7,7 +7,11 @@ import type { Artigo } from "@/data/blog";
 
 export const OG_PADRAO = `${SITE_URL}/og/fintelman.jpg`;
 
-/** Conta do Google AdSense. Por decisão do Diego (2026-12-10), vai só nas páginas do blog. */
+/**
+ * Conta do Google AdSense (decisão do Diego, 2026-12-10). A meta só identifica a conta e não mostra anúncio:
+ * vai no blog e na home (a home é onde o rastreador confere a verificação). O script de anúncios, quando
+ * entrar, vai só no blog. O ads.txt fica em public/ads.txt.
+ */
 export const META_ADSENSE = { name: "google-adsense-account", content: "ca-pub-9986637844802671" };
 const ID_ORG = `${SITE_URL}/#organizacao`;
 const ID_SITE = `${SITE_URL}/#site`;

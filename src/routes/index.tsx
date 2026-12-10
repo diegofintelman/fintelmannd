@@ -3,7 +3,7 @@ import { EMPRESA, EQUIPE, whatsappUrl } from "@/data/empresa";
 import { CASES, DEPOIMENTOS } from "@/data/cases";
 import { PERGUNTAS_HOME, PROBLEMAS } from "@/data/conteudo";
 import { sites } from "@/data/portfolio";
-import { faqJsonLd, paginaHead, pessoasJsonLd } from "@/lib/seo";
+import { META_ADSENSE, faqJsonLd, paginaHead, pessoasJsonLd } from "@/lib/seo";
 import { Perguntas } from "@/components/Perguntas";
 import { ChamadaFinal } from "@/components/ChamadaFinal";
 import { IconeWhatsApp } from "@/components/BotaoWhatsApp";
@@ -13,13 +13,16 @@ import { ListaServicos } from "@/components/ListaServicos";
 import { FaixaRaioX } from "@/components/FaixaRaioX";
 
 export const Route = createFileRoute("/")({
-  head: () =>
-    paginaHead(
+  head: () => {
+    const head = paginaHead(
       "/",
       "Fintelman Negócios Digitais | Sites, tráfego pago, Google e IAs para empresas",
       "Estrutura digital para empresas: site e landing pages, anúncios no Meta e no Google, Perfil da Empresa no Google, presença nas IAs e medição, com um responsável por tudo.",
       { extras: [faqJsonLd(PERGUNTAS_HOME, "/"), ...pessoasJsonLd()] },
-    ),
+    );
+    // Só para a verificação do AdSense (o rastreador confere a página inicial). Não mostra anúncio.
+    return { ...head, meta: [...head.meta, META_ADSENSE] };
+  },
   component: Inicio,
 });
 

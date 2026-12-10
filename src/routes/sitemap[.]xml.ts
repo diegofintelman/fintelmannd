@@ -11,7 +11,7 @@ const PAGINAS: Pagina[] = [
     prioridade: "1.0",
     imagens: [
       ["/og/fintelman.jpg", "Fintelman Negócios Digitais: estrutura digital para aquisição, autoridade e crescimento"],
-      ["/img/diego-retrato-1000.webp", "Diego Fintelman, fundador da Fintelman Negócios Digitais"],
+      ["/img/diego-recorte-940.webp", "Diego Fintelman, fundador da Fintelman Negócios Digitais"],
       ["/img/gabriela-fintelman.webp", "Gabriela Fintelman, sócia da Fintelman Negócios Digitais"],
     ],
   },

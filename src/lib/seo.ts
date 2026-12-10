@@ -6,6 +6,9 @@ import { SERVICOS, type Pergunta, type Servico } from "@/data/servicos";
 import type { Artigo } from "@/data/blog";
 
 export const OG_PADRAO = `${SITE_URL}/og/fintelman.jpg`;
+
+/** Conta do Google AdSense. Por decisão do Diego (2026-12-10), vai só nas páginas do blog. */
+export const META_ADSENSE = { name: "google-adsense-account", content: "ca-pub-9986637844802671" };
 const ID_ORG = `${SITE_URL}/#organizacao`;
 const ID_SITE = `${SITE_URL}/#site`;
 const pessoaId = (id: string) => `${SITE_URL}/quem-somos#${id}`;

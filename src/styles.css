@@ -2332,58 +2332,173 @@ h3 {
 .inicio__provas a:hover strong {
   color: var(--realce);
 }
-.inicio__foto {
+/* Abertura em camadas (2026-12-10): recorte do Diego na frente da placa de xadrez.
+   Medidas em cqw (largura da cena), para a composição ser a mesma no celular e no computador.
+   --mx/--my vêm do mouse (-1 a 1) e --sp da rolagem (0 a 1); sem JS ou com "reduzir movimento", ficam em 0. */
+.inicio__foto.cena {
+  --mx: 0;
+  --my: 0;
+  --sp: 0;
+  --placa-h: 58cqw;
   position: relative;
   margin: 0;
   justify-self: center;
-  width: min(100%, 460px);
+  width: min(100%, 540px);
+  container-type: inline-size;
 }
-.inicio__foto::before {
-  content: "";
-  position: absolute;
-  inset: 18px -14px -14px 18px;
-  border: 1px solid var(--ouro);
-  border-radius: 10px;
-  z-index: 0;
-}
-.inicio__foto img {
+.cena__palco {
   position: relative;
-  z-index: 1;
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% 15%;
-  border-radius: 10px;
-  box-shadow: var(--sombra);
+  height: 93cqw;
+  transform: perspective(1300px) rotateY(calc(var(--mx) * 6deg)) rotateX(calc(var(--my) * -5deg));
+  transform-origin: 50% 70%;
 }
-.inicio__foto figcaption {
+.cena__fio,
+.cena__placa {
   position: absolute;
-  z-index: 2;
-  left: 16px;
-  bottom: 16px;
+  height: var(--placa-h);
+  border-radius: 12px;
+}
+/* Fio dourado: atrás da placa, deslocado para cima e para a esquerda. */
+.cena__fio {
+  left: 0;
+  bottom: 3cqw;
+  width: 91cqw;
+  border: 1px solid var(--ouro);
+  transform: translate3d(calc(var(--mx) * -12px), calc(var(--my) * -9px + var(--sp) * 36px), 0);
+}
+.cena__placa {
+  left: 3cqw;
+  bottom: 0;
+  width: 91cqw;
+  overflow: hidden;
+  background: #1a1712;
+  box-shadow: 0 2px 4px rgb(20 20 20 / 0.08), 0 28px 60px -24px rgb(20 20 20 / 0.45);
+  transform: translate3d(calc(var(--mx) * -5px), calc(var(--my) * -4px + var(--sp) * 20px), 0);
+}
+.cena__xadrez {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 52%;
+  transform: translate3d(calc(var(--mx) * -11px), calc(var(--my) * -8px + var(--sp) * 26px), 0) scale(1.08);
+}
+/* Luz quente atrás do tronco: separa a camiseta preta do tabuleiro escuro. Embaixo, sombra para assentar. */
+.cena__luz {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 42% 62% at 70% 58%, rgb(214 178 104 / 0.5), rgb(197 166 99 / 0.14) 55%, transparent 75%),
+    linear-gradient(to top, rgb(10 9 7 / 0.55), transparent 38%);
+  transform: translate3d(calc(var(--mx) * 10px), calc(var(--my) * 6px), 0);
+}
+/* Recorte: anda junto com a placa, e só o que passa da base da placa é cortado.
+   Assim o corte da foto nunca aparece, por mais que o Diego se mova lá dentro. */
+.cena__recorte {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(-40% -40% 0 -40%);
+  pointer-events: none;
+  transform: translate3d(calc(var(--mx) * -5px), calc(var(--my) * -4px + var(--sp) * 20px), 0);
+}
+.cena__diego {
+  position: absolute;
+  right: 0;
+  bottom: -5cqw;
+  width: 70cqw;
+  height: auto;
+  transform-origin: 50% 100%;
+  transform: translate3d(calc(var(--mx) * 12px), calc(var(--my) * 5px - var(--sp) * 12px), 0)
+    scale(calc(1 + var(--sp) * 0.05));
+  filter: drop-shadow(-14px 12px 22px rgb(10 9 7 / 0.3));
+}
+/* Legenda: a camada mais próxima, no canto livre acima da placa. */
+.inicio__foto.cena figcaption {
+  position: absolute;
+  left: 0;
+  top: calc(93cqw - var(--placa-h) - 56px);
+  z-index: 3;
   display: grid;
   gap: 2px;
+  max-width: 46cqw;
   padding: 12px 16px;
   border-radius: 8px;
-  background: rgb(255 255 255 / 0.94);
+  background: rgb(255 255 255 / 0.96);
   box-shadow: var(--sombra);
   font-size: 0.8rem;
+  line-height: 1.35;
   color: var(--tinta-2);
-  max-width: calc(100% - 32px);
+  transform: translate3d(calc(var(--mx) * 24px), calc(var(--my) * 14px - var(--sp) * 48px), 0);
 }
-.inicio__foto figcaption strong {
+.inicio__foto.cena figcaption strong {
   font-family: var(--fonte-titulo);
   font-size: 1.05rem;
   color: var(--tinta);
 }
 @media (max-width: 899px) {
-  .inicio__foto::before {
-    inset: 12px -8px -8px 12px;
+  .inicio__foto.cena figcaption {
+    max-width: 52cqw;
+    padding: 10px 12px;
+    font-size: 0.74rem;
+    top: calc(93cqw - var(--placa-h) - 48px);
   }
-  .inicio__foto img {
-    aspect-ratio: 1 / 1;
-    object-position: 50% 12%;
+}
+/* Entrada: a placa abre de baixo para cima, o Diego sobe de trás da base, o fio e a legenda chegam por último.
+   Usa as propriedades translate/scale/clip-path, separadas do transform do parallax. */
+@media (prefers-reduced-motion: no-preference) {
+  .cena__placa {
+    animation: cena-placa 1s cubic-bezier(0.2, 0.75, 0.15, 1) backwards;
+  }
+  .cena__xadrez {
+    animation: cena-xadrez 1.8s cubic-bezier(0.2, 0.75, 0.15, 1) backwards;
+  }
+  .cena__diego {
+    animation: cena-diego 1.15s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .cena__fio {
+    animation: cena-fio 0.9s 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .cena__luz {
+    animation: cena-luz 1.4s 0.5s ease-out backwards;
+  }
+  .inicio__foto.cena figcaption {
+    animation: cena-legenda 0.8s 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  @keyframes cena-placa {
+    from {
+      clip-path: inset(100% 0 0 0 round 12px);
+    }
+    to {
+      clip-path: inset(0 round 12px);
+    }
+  }
+  @keyframes cena-xadrez {
+    from {
+      scale: 1.16;
+    }
+  }
+  @keyframes cena-diego {
+    from {
+      translate: 0 30%;
+    }
+  }
+  @keyframes cena-fio {
+    from {
+      opacity: 0;
+      translate: 16px 16px;
+    }
+  }
+  @keyframes cena-luz {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes cena-legenda {
+    from {
+      opacity: 0;
+      translate: -16px 0;
+    }
   }
 }
 

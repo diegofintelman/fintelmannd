@@ -1,14 +1,14 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ARTIGOS } from "@/data/blog";
 import { SITE_URL } from "@/data/empresa";
-import { paginaHead } from "@/lib/seo";
+import { META_ADSENSE, paginaHead } from "@/lib/seo";
 import { Trilha } from "@/components/Trilha";
 import { ChamadaFinal } from "@/components/ChamadaFinal";
 import { dataPorExtenso } from "@/lib/datas";
 
 export const Route = createFileRoute("/blog/")({
-  head: () =>
-    paginaHead(
+  head: () => {
+    const head = paginaHead(
       "/blog",
       "Blog: Google, IAs, sites e anúncios explicados sem enrolação | Fintelman",
       "Artigos práticos sobre como aparecer no Google e nas IAs, por que o site não converte e como empresas de brasileiros no exterior podem anunciar melhor.",
@@ -25,7 +25,9 @@ export const Route = createFileRoute("/blog/")({
           },
         ],
       },
-    ),
+    );
+    return { ...head, meta: [...head.meta, META_ADSENSE] };
+  },
   component: Blog,
 });
 

@@ -2,7 +2,7 @@ import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { ARTIGOS, artigo } from "@/data/blog";
 import { servico } from "@/data/servicos";
 import { EQUIPE } from "@/data/empresa";
-import { OG_PADRAO, artigoJsonLd, faqJsonLd, paginaHead } from "@/lib/seo";
+import { META_ADSENSE, OG_PADRAO, artigoJsonLd, faqJsonLd, paginaHead } from "@/lib/seo";
 import { Perguntas } from "@/components/Perguntas";
 import { Trilha } from "@/components/Trilha";
 import { ChamadaFinal } from "@/components/ChamadaFinal";
@@ -35,6 +35,7 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "article:published_time", content: a.publicado },
         { property: "article:modified_time", content: a.atualizado },
         { property: "article:author", content: "Diego Fintelman" },
+        META_ADSENSE,
       ],
     };
   },

@@ -41,7 +41,7 @@ function PortfolioDeTrafego() {
           const id = (e.target as HTMLElement).id;
           if (e.isIntersecting && !vistos.has(id)) {
             vistos.add(id);
-            rastrear("case_view", { case: id });
+            rastrear("case_view", { content_name: id });
           }
         }
       },

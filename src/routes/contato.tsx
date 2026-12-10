@@ -43,7 +43,7 @@ function Contato() {
   const comecar = () => {
     if (iniciou.current) return;
     iniciou.current = true;
-    rastrear("form_start", { formulario: "diagnostico" });
+    rastrear("form_start", { content_name: "diagnostico" });
   };
 
   const enviar = (e: React.FormEvent<HTMLFormElement>) => {
@@ -73,12 +73,13 @@ function Contato() {
       ...(campo("mensagem") ? ["", campo("mensagem")] : []),
     ];
     const texto = linhas.join("\n");
-    rastrear("diagnostico_submit", {
+    rastrear("generate_lead", {
+      content_name: "diagnostico",
+      channel: "whatsapp",
       pais: campo("pais"),
       interesse: interesses.join("|"),
       verba: campo("verba"),
     });
-    rastrear("form_submit", { formulario: "diagnostico" });
     setEnviado(texto);
     window.open(whatsappUrl(texto), "_blank", "noopener");
   };

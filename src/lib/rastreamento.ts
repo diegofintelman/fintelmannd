@@ -1,24 +1,44 @@
-// Eventos para o dataLayer (GTM). Modelo de eventos do RELATORIO-TECNICO, seção 6:
-// conversões: diagnostico_submit, form_submit, newsletter_subscribe, raio_x_lead
-// microconversões (NUNCA marcar como conversão): cta_diagnostico_click, cta_whatsapp_click,
-// cta_contact_click, form_start, external_link_click, case_view, service_view,
-// pagina_traduzida, raio_x_analise.
-// Todo evento leva "origem": a página e, quando existe, o bloco de onde veio o clique.
+// Eventos para o dataLayer (GTM web GTM-K3LD28KC -> servidor Stape ss.fintelmannd.com.br).
+// Os nomes seguem o que o container já entende (ver RELATORIO-TECNICO):
+// - vão para GA4 e Meta (acionador "CE - eventos do site"): generate_lead, whatsapp_click,
+//   contact, instagram_click.
+// - só GA4 (acionador "CE - microconversões"): cta_diagnostico_click, form_start, raio_x_analise,
+//   case_view, service_view, external_link_click, pagina_traduzida.
+// - virtual_page_view: troca de página sem recarregar (vira page_view no GA4 e PageView na Meta).
+// - consentimento_atualizado: o banner de cookies (o Pixel só dispara depois do aceite).
 //
-// raio_x_lead leva também:
-// - event_id: o mesmo id gravado no lead (D1). Use como transaction_id no Google Ads e como
-//   event_id na Meta (pixel e Conversions API pelo Stape), para deduplicar navegador e servidor.
-// - user_data: e-mail, telefone (+55...) e nome no formato do Google (enhanced conversions).
-//   No GTM: variável "Dados fornecidos pelo usuário" apontando para user_data; na Meta, em/ph/fn/ln.
-//   As tags respeitam o Consent Mode (ad_user_data): sem consentimento, o Google não usa esses dados.
+// Todo evento leva um event_id novo: o mesmo id vai para o Pixel (navegador) e para a
+// Conversions API (servidor), e a Meta descarta o repetido. No lead do Raio-X, o event_id
+// é o mesmo id gravado no D1.
+// Os campos que o GTM lê (cta_location, cta_text, content_name, channel...) são zerados a cada
+// evento, porque o GTM guarda o último valor enviado e o repetiria no evento seguinte.
+// user_data (e-mail, telefone e nome de quem enviou o formulário) fica guardado de propósito:
+// melhora a correspondência dos eventos seguintes na Meta. O servidor não repassa esses dados
+// ao GA4, e a Meta só os recebe com o consentimento de marketing.
 
 type Dados = Record<string, unknown>;
+
+/** Campos que alguma tag do GTM lê. Vão como undefined quando o evento não os usa. */
+const CAMPOS_DO_GTM = ["cta_location", "cta_text", "content_name", "channel", "link_url", "value", "currency", "transaction_id", "items", "page_type"];
+
+export function novoEventId(): string {
+  if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
+  return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+}
 
 export function rastrear(evento: string, dados: Dados = {}): void {
   if (typeof window === "undefined") return;
   const w = window as unknown as { dataLayer?: unknown[] };
   w.dataLayer = w.dataLayer || [];
-  w.dataLayer.push({ event: evento, origem: dados["origem"] ?? window.location.pathname, ...dados });
+  const limpos: Dados = {};
+  for (const campo of CAMPOS_DO_GTM) limpos[campo] = undefined;
+  w.dataLayer.push({
+    ...limpos,
+    event: evento,
+    cta_location: window.location.pathname,
+    ...dados,
+    event_id: (dados["event_id"] as string | undefined) ?? novoEventId(),
+  });
 }
 
 function origemDo(el: Element): string {
@@ -31,27 +51,29 @@ export function iniciarRastreamentoDeCliques(): () => void {
   const aoClicar = (e: MouseEvent) => {
     const el = (e.target as Element | null)?.closest?.("a, button");
     if (!el) return;
-    const origem = origemDo(el);
+    const cta_location = origemDo(el);
     const marcado = el.getAttribute("data-evento");
     const href = el.getAttribute("href") ?? "";
-    const texto = (el.textContent ?? "").trim().slice(0, 80);
+    const cta_text = (el.textContent ?? "").trim().replace(/\s+/g, " ").slice(0, 80);
     if (/wa\.me|api\.whatsapp\.com/.test(href)) {
-      rastrear("cta_whatsapp_click", { origem, texto });
+      rastrear("whatsapp_click", { cta_location, cta_text, channel: "whatsapp" });
       return;
     }
     if (marcado) {
-      rastrear(marcado, { origem, texto });
+      rastrear(marcado, { cta_location, cta_text });
       return;
     }
     if (href.startsWith("mailto:") || href.startsWith("tel:")) {
-      rastrear("cta_contact_click", { origem, canal: href.startsWith("mailto:") ? "email" : "telefone" });
+      rastrear("contact", { cta_location, cta_text, channel: href.startsWith("mailto:") ? "email" : "telefone" });
       return;
     }
     if (/^https?:\/\//.test(href)) {
       try {
         const destino = new URL(href);
-        if (destino.hostname !== window.location.hostname) {
-          rastrear("external_link_click", { origem, link_url: destino.origin + destino.pathname });
+        if (/(^|\.)instagram\.com$/.test(destino.hostname)) {
+          rastrear("instagram_click", { cta_location, cta_text, channel: "instagram", link_url: destino.origin + destino.pathname });
+        } else if (destino.hostname !== window.location.hostname) {
+          rastrear("external_link_click", { cta_location, cta_text, link_url: destino.origin + destino.pathname });
         }
       } catch {
         /* link inválido */
@@ -119,17 +141,17 @@ export function origemDaVisita(): Record<string, string> {
   }
 }
 
-/** user_data no formato do Google (enhanced conversions). O GTM faz o hash antes de enviar. */
+/**
+ * user_data no formato que o GTM lê (variáveis dlv - user_data.*): o Pixel faz o hash no
+ * navegador e a tag da Conversions API faz no servidor. Nada vai para o GA4.
+ */
 export function dadosDoUsuario(p: { email: string; telefone: string; nome: string }) {
   const [primeiro = "", ...resto] = p.nome.trim().toLowerCase().split(/\s+/);
   return {
     email: p.email.trim().toLowerCase(),
-    phone_number: p.telefone,
-    address: {
-      first_name: primeiro,
-      ...(resto.length > 0 ? { last_name: resto.join(" ") } : {}),
-      ...(p.telefone.startsWith("+55") ? { country: "BR" } : {}),
-    },
+    ...(p.telefone ? { phone_number: p.telefone } : {}),
+    ...(primeiro ? { first_name: primeiro } : {}),
+    ...(resto.length > 0 ? { last_name: resto.join(" ") } : {}),
+    ...(p.telefone.startsWith("+55") ? { country: "br" } : {}),
   };
 }
-

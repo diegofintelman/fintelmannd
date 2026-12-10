@@ -6,7 +6,7 @@ import { Cabecalho } from "@/components/Cabecalho";
 import { Rodape } from "@/components/Rodape";
 import { BotaoWhatsApp } from "@/components/BotaoWhatsApp";
 import { Consentimento } from "@/components/Consentimento";
-import { guardarOrigemDaVisita, iniciarRastreamentoDeCliques, observarTraducao } from "@/lib/rastreamento";
+import { guardarOrigemDaVisita, iniciarRastreamentoDeCliques, observarTraducao, rastrear } from "@/lib/rastreamento";
 import { GTM_NOSCRIPT, SCRIPT_CONSENTIMENTO, SCRIPT_GTM, SCRIPT_JS, SCRIPT_TRADUCAO } from "@/lib/scripts";
 import { webMcpScript } from "@/lib/webmcp";
 
@@ -114,15 +114,23 @@ function Casca({ children }: { children: ReactNode }) {
 }
 
 function Raiz() {
+  const router = useRouter();
   useEffect(() => {
     guardarOrigemDaVisita();
     const parar = iniciarRastreamentoDeCliques();
     const pararTraducao = observarTraducao();
+    // Troca de página sem recarregar: o GTM só vê o primeiro carregamento sozinho.
+    // Espera um quadro para o <title> da página nova já estar no lugar.
+    const pararNavegacao = router.subscribe("onRendered", (evt) => {
+      if (!evt.fromLocation || !evt.pathChanged) return;
+      requestAnimationFrame(() => rastrear("virtual_page_view"));
+    });
     return () => {
       parar();
       pararTraducao();
+      pararNavegacao();
     };
-  }, []);
+  }, [router]);
   return (
     <>
       <Cabecalho />

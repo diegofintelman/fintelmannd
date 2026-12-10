@@ -35,7 +35,7 @@ function PaginaServico() {
   const cases = s.cases.map(caseId).filter((c) => c != null);
 
   useEffect(() => {
-    rastrear("service_view", { servico: s.slug });
+    rastrear("service_view", { content_name: s.slug });
   }, [s.slug]);
 
   return (

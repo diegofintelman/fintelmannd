@@ -20,9 +20,9 @@ try{if(localStorage.getItem('${CHAVE_CONSENTIMENTO}')==='aceito'){gtag('consent'
 
 /**
  * Loader personalizado da Stape para o GTM-K3LD28KC (mesmo do site anterior).
- * Só carrega no domínio de produção: prévias e testes locais não sujam o GA4 nem os pixels.
+ * Só carrega no domínio de produção (fintelmannd.com.br e www): prévias e testes locais não sujam o GA4 nem os pixels.
  */
-export const SCRIPT_GTM = `if(location.hostname==='fintelmannd.com.br')(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src="https://ss.fintelmannd.com.br/5fjmkkhvd.js?"+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','8s=DRJVLD8gRy1XOixZUyYpQBJLWkVaSw4IWRABBR8IBgsFGAYPRQ4FC0oUGg%3D%3D');`;
+export const SCRIPT_GTM = `if(('.'+location.hostname).endsWith('.fintelmannd.com.br'))(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src="https://ss.fintelmannd.com.br/5fjmkkhvd.js?"+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','8s=DRJVLD8gRy1XOixZUyYpQBJLWkVaSw4IWRABBR8IBgsFGAYPRQ4FC0oUGg%3D%3D');`;
 
 export const GTM_NOSCRIPT = "https://ss.fintelmannd.com.br/ns.html?id=GTM-K3LD28KC";
 

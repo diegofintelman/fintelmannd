@@ -4,7 +4,7 @@ import type { Grupo, ResultadoRaioX, Status, Verificacao } from "@/lib/raio-x";
 import { SITE_URL, whatsappUrl } from "@/data/empresa";
 import { faqJsonLd, paginaHead } from "@/lib/seo";
 import { CHAVE_CONSENTIMENTO } from "@/lib/scripts";
-import { dadosDoUsuario, origemDaVisita, rastrear } from "@/lib/rastreamento";
+import { dadosDoUsuario, novoEventId, origemDaVisita, rastrear } from "@/lib/rastreamento";
 import { Perguntas } from "@/components/Perguntas";
 import { Trilha } from "@/components/Trilha";
 import { ChamadaFinal } from "@/components/ChamadaFinal";
@@ -230,7 +230,7 @@ function FormularioRelatorio({
   const comecar = () => {
     if (iniciou.current) return;
     iniciou.current = true;
-    rastrear("form_start", { formulario: "raio-x" });
+    rastrear("form_start", { content_name: "raio-x" });
   };
 
   const enviar = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -244,7 +244,7 @@ function FormularioRelatorio({
       setEnvio({ tipo: "erro", mensagem: "Preencha nome, e-mail e WhatsApp." });
       return;
     }
-    const eventId = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    const eventId = novoEventId();
     let consentimento = "pendente";
     try {
       consentimento = localStorage.getItem(CHAVE_CONSENTIMENTO) ?? "pendente";
@@ -275,13 +275,14 @@ function FormularioRelatorio({
       const resposta = (await r.json().catch(() => ({}))) as { ok?: boolean; erro?: string; id?: string; telefone?: string };
       if (!r.ok || !resposta.ok) throw new Error(resposta.erro ?? "Não foi possível enviar agora. Tente de novo.");
       const id = resposta.id ?? eventId;
-      rastrear("raio_x_lead", {
+      rastrear("generate_lead", {
         event_id: id,
+        content_name: "raio-x",
+        cta_location: window.location.pathname,
         nota: resultado.nota,
         dominio,
         user_data: dadosDoUsuario({ email, telefone: resposta.telefone ?? "", nome }),
       });
-      rastrear("form_submit", { formulario: "raio-x", event_id: id });
       try {
         sessionStorage.setItem(CHAVE_LIBERADO, "1");
       } catch {

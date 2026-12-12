@@ -5,7 +5,7 @@ import { AREAS, ATUALIZADO_EM, EMPRESA, EQUIPE, SITE_URL } from "@/data/empresa"
 import { SERVICOS, type Pergunta, type Servico } from "@/data/servicos";
 import type { Artigo } from "@/data/blog";
 
-export const OG_PADRAO = `${SITE_URL}/og/fintelman.jpg`;
+export const OG_PADRAO = `${SITE_URL}/og/fintelman-2026-12.jpg`;
 
 /**
  * Conta do Google AdSense (decisão do Diego, 2026-12-10). A meta só identifica a conta e não mostra anúncio:

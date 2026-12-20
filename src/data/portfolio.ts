@@ -189,7 +189,7 @@ export const sites: SiteProject[] = [
   {
     nome: "Melissa Toyonaga - Escoliose",
     categoria: "Fisioterapia",
-    url: "https://escoliosemelissatoyonaga.lovable.app/",
+    url: "https://escoliosemelissatoyonaga.grupov2w.com.br/",
     descricao: "Página dedicada ao tratamento de escoliose pela Abordagem SEAS em Santo André/SP, separada do site principal da clínica.",
   },
   {

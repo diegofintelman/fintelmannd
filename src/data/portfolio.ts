@@ -1,6 +1,6 @@
 // Sites publicados (portfólio). Prévias em public/previews (960x540).
 // Ordem: destaques primeiro; depois por segmento, na ordem dos filtros, do mais novo para o mais antigo.
-// Conferido com a planilha "CONTROLE PAGAMENTOS DAS PÁGINAS" em 2026-12-19.
+// Conferido com as planilhas "CONTROLE PAGAMENTOS DAS PÁGINAS" e "Páginas Lovable - Mentorados" em 2026-12-19.
 
 export type SiteCategory =
   | "Médico"
@@ -91,6 +91,20 @@ export const sites: SiteProject[] = [
     categoria: "Médico",
     url: "https://thaianelage.grupov2w.com.br/",
     descricao: "Site médico com comunicação profissional, responsiva e orientada ao contato.",
+  },
+  {
+    nome: "Juliana Albano",
+    categoria: "Médico",
+    url: "https://julianaalbano.com/",
+    descricao: "Site para oftalmologista em Patos de Minas/MG, com foco em estrabismo, cirurgia das pálpebras e oculoplástica.",
+  },
+
+  // Odontologia
+  {
+    nome: "Ana Lu Sbragia",
+    categoria: "Odontologia",
+    url: "https://analusbragiaodontologia.com.br/",
+    descricao: "Site para ortodontista em Tatuí e Salto/SP, com foco em aparelhos, Invisalign, DTM e odontologia do sono.",
   },
 
   // Estética
@@ -285,6 +299,12 @@ export const sites: SiteProject[] = [
     categoria: "Pilates",
     url: "https://movestudiowellnes.grupov2w.com.br/",
     descricao: "Landing page para estúdio de pilates e fisioterapia em Erechim/RS, com marca nova e contato direto pelo WhatsApp.",
+  },
+  {
+    nome: "Florá Pilates",
+    categoria: "Pilates",
+    url: "https://florapilates.com.br/",
+    descricao: "Landing page para estúdio de pilates em Tatuí/SP, com fisioterapia integrada às aulas e turmas de até 4 pessoas.",
   },
   {
     nome: "Flexus Fitness",
